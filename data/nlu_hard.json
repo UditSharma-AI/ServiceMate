@@ -1,0 +1,324 @@
+{
+ "purpose": "Extra understanding items for the two hard categories. Written after the code and prompts were frozen; run once; never used for tuning.",
+ "items": [
+  {
+   "id": "X01",
+   "category": "missing",
+   "split": "hard",
+   "text": "I'm ready to share the number on my meter",
+   "gold": [
+    {
+     "intent": "meter_reading"
+    }
+   ]
+  },
+  {
+   "id": "X02",
+   "category": "missing",
+   "split": "hard",
+   "text": "How do I get my new reading into your system? Let's do it now",
+   "gold": [
+    {
+     "intent": "meter_reading"
+    }
+   ]
+  },
+  {
+   "id": "X03",
+   "category": "missing",
+   "split": "hard",
+   "text": "take my meter reading please",
+   "gold": [
+    {
+     "intent": "meter_reading"
+    }
+   ]
+  },
+  {
+   "id": "X04",
+   "category": "missing",
+   "split": "hard",
+   "text": "Need to update the meter reading for this month",
+   "gold": [
+    {
+     "intent": "meter_reading"
+    }
+   ]
+  },
+  {
+   "id": "X05",
+   "category": "missing",
+   "split": "hard",
+   "text": "It is pitch dark at home, the current went off",
+   "gold": [
+    {
+     "intent": "outage_enquiry"
+    }
+   ]
+  },
+  {
+   "id": "X06",
+   "category": "missing",
+   "split": "hard",
+   "text": "When is the electricity going to be restored?",
+   "gold": [
+    {
+     "intent": "outage_enquiry"
+    }
+   ]
+  },
+  {
+   "id": "X07",
+   "category": "missing",
+   "split": "hard",
+   "text": "My sister's place has lost power, can you check?",
+   "gold": [
+    {
+     "intent": "outage_enquiry"
+    }
+   ]
+  },
+  {
+   "id": "X08",
+   "category": "missing",
+   "split": "hard",
+   "text": "Any interruption going on in our neighbourhood?",
+   "gold": [
+    {
+     "intent": "outage_enquiry"
+    }
+   ]
+  },
+  {
+   "id": "X09",
+   "category": "missing",
+   "split": "hard",
+   "text": "bill please",
+   "gold": [
+    {
+     "intent": "bill_enquiry"
+    }
+   ]
+  },
+  {
+   "id": "X10",
+   "category": "missing",
+   "split": "hard",
+   "text": "Can you look up what is outstanding for me?",
+   "gold": [
+    {
+     "intent": "bill_enquiry"
+    }
+   ]
+  },
+  {
+   "id": "X11",
+   "category": "missing",
+   "split": "hard",
+   "text": "I have a reading to submit, what do you need from me?",
+   "gold": [
+    {
+     "intent": "meter_reading"
+    }
+   ]
+  },
+  {
+   "id": "X12",
+   "category": "missing",
+   "split": "hard",
+   "text": "The whole building has no supply",
+   "gold": [
+    {
+     "intent": "outage_enquiry"
+    }
+   ]
+  },
+  {
+   "id": "X13",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "Give me my October bill and also tell me if Tech Valley has a power cut",
+   "gold": [
+    {
+     "intent": "bill_enquiry",
+     "month": "October"
+    },
+    {
+     "intent": "outage_enquiry",
+     "area": "Tech Valley"
+    }
+   ]
+  },
+  {
+   "id": "X14",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "Submit 15333 as my reading and tell me how much I owe",
+   "gold": [
+    {
+     "intent": "meter_reading",
+     "reading": 15333
+    },
+    {
+     "intent": "bill_enquiry"
+    }
+   ]
+  },
+  {
+   "id": "X15",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "Is Lakeview down? And what tariff do I have?",
+   "gold": [
+    {
+     "intent": "outage_enquiry",
+     "area": "Lakeview"
+    },
+    {
+     "intent": "account_info"
+    }
+   ]
+  },
+  {
+   "id": "X16",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "Two things: the September bill, and please record a meter reading of 9021",
+   "gold": [
+    {
+     "intent": "bill_enquiry",
+     "month": "September"
+    },
+    {
+     "intent": "meter_reading",
+     "reading": 9021
+    }
+   ]
+  },
+  {
+   "id": "X17",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "I want my meter number and my latest bill",
+   "gold": [
+    {
+     "intent": "account_info"
+    },
+    {
+     "intent": "bill_enquiry"
+    }
+   ]
+  },
+  {
+   "id": "X18",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "Check for an outage in Rosewood, then show my July bill",
+   "gold": [
+    {
+     "intent": "outage_enquiry",
+     "area": "Rosewood"
+    },
+    {
+     "intent": "bill_enquiry",
+     "month": "July"
+    }
+   ]
+  },
+  {
+   "id": "X19",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "My reading is 12345, and is the power out in Sunrise Colony?",
+   "gold": [
+    {
+     "intent": "meter_reading",
+     "reading": 12345
+    },
+    {
+     "intent": "outage_enquiry",
+     "area": "Sunrise Colony"
+    }
+   ]
+  },
+  {
+   "id": "X20",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "What do you remember about me, and what is my bill?",
+   "gold": [
+    {
+     "intent": "memory_recall"
+    },
+    {
+     "intent": "bill_enquiry"
+    }
+   ]
+  },
+  {
+   "id": "X21",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "Please remember I prefer email, and check if Old Harbour has an outage",
+   "gold": [
+    {
+     "intent": "memory_save",
+     "fact_key": "contact_channel",
+     "fact_value": "email"
+    },
+    {
+     "intent": "outage_enquiry",
+     "area": "Old Harbour"
+    }
+   ]
+  },
+  {
+   "id": "X22",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "How much is due and when will the lights be back?",
+   "gold": [
+    {
+     "intent": "bill_enquiry"
+    },
+    {
+     "intent": "outage_enquiry"
+    }
+   ]
+  },
+  {
+   "id": "X23",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "Update my reading to 41555 plus show my account details",
+   "gold": [
+    {
+     "intent": "meter_reading",
+     "reading": 41555
+    },
+    {
+     "intent": "account_info"
+    }
+   ]
+  },
+  {
+   "id": "X24",
+   "category": "multi_request",
+   "split": "hard",
+   "text": "bill amount, power cut status in Maple Heights, and my reading is 7788",
+   "gold": [
+    {
+     "intent": "bill_enquiry"
+    },
+    {
+     "intent": "outage_enquiry",
+     "area": "Maple Heights"
+    },
+    {
+     "intent": "meter_reading",
+     "reading": 7788
+    }
+   ]
+  }
+ ]
+}

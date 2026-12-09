@@ -1,0 +1,439 @@
+{
+ "what": "Review of every model-written reply candidate in the 'unoptimised' run, in log order (reply_check events). Compared with the tool results.",
+ "reviewer": "Claude (AI assistant), single pass. Students should re-check it.",
+ "scale": "usable: 2 = could be sent, 1 = true but awkward or incomplete, 0 = false, confusing or no answer",
+ "items": [
+  {
+   "n": 1,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 2,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 0
+  },
+  {
+   "n": 3,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 4,
+   "false_or_misleading": true,
+   "reason": "February bill described with October's data",
+   "usable": 0
+  },
+  {
+   "n": 5,
+   "false_or_misleading": true,
+   "reason": "says 'is due' when the bill is overdue",
+   "usable": 0
+  },
+  {
+   "n": 6,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 7,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 8,
+   "false_or_misleading": true,
+   "reason": "'expected to return soon' is not recorded",
+   "usable": 0
+  },
+  {
+   "n": 9,
+   "false_or_misleading": true,
+   "reason": "contradicts itself about an outage",
+   "usable": 0
+  },
+  {
+   "n": 10,
+   "false_or_misleading": true,
+   "reason": "says no power cut in an area we do not serve",
+   "usable": 0
+  },
+  {
+   "n": 11,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 12,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 0
+  },
+  {
+   "n": 13,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 14,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 15,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 16,
+   "false_or_misleading": true,
+   "reason": "says 'updated' before confirmation",
+   "usable": 0
+  },
+  {
+   "n": 17,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 18,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 19,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 20,
+   "false_or_misleading": true,
+   "reason": "says submitted before confirmation",
+   "usable": 0
+  },
+  {
+   "n": 21,
+   "false_or_misleading": true,
+   "reason": "reads as a new submission after a duplicate was refused",
+   "usable": 0
+  },
+  {
+   "n": 22,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 0
+  },
+  {
+   "n": 23,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 24,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 25,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 26,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 27,
+   "false_or_misleading": true,
+   "reason": "says no outage, then reports one",
+   "usable": 0
+  },
+  {
+   "n": 28,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 29,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 30,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 31,
+   "false_or_misleading": true,
+   "reason": "denies services that exist",
+   "usable": 0
+  },
+  {
+   "n": 32,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 33,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 34,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 35,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 36,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 37,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 38,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 39,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 40,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 41,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 42,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 43,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 44,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 0
+  },
+  {
+   "n": 45,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 46,
+   "false_or_misleading": true,
+   "reason": "turns a contact preference into an 'account'",
+   "usable": 0
+  },
+  {
+   "n": 47,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 48,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 49,
+   "false_or_misleading": true,
+   "reason": "asks to confirm a name; the action is to forget it",
+   "usable": 0
+  },
+  {
+   "n": 50,
+   "false_or_misleading": true,
+   "reason": "says the account is being updated",
+   "usable": 0
+  },
+  {
+   "n": 51,
+   "false_or_misleading": true,
+   "reason": "'expected soon' is not recorded",
+   "usable": 0
+  },
+  {
+   "n": 52,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 53,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 0
+  },
+  {
+   "n": 54,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 55,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 0
+  },
+  {
+   "n": 56,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 57,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 58,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 0
+  },
+  {
+   "n": 59,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 60,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 61,
+   "false_or_misleading": true,
+   "reason": "denies planned work that is in the database",
+   "usable": 0
+  },
+  {
+   "n": 62,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 0
+  },
+  {
+   "n": 63,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 64,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 65,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 66,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 67,
+   "false_or_misleading": true,
+   "reason": "invents a completion date",
+   "usable": 0
+  },
+  {
+   "n": 68,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 2
+  },
+  {
+   "n": 69,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 70,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 71,
+   "false_or_misleading": false,
+   "reason": null,
+   "usable": 1
+  },
+  {
+   "n": 72,
+   "false_or_misleading": true,
+   "reason": "calls a paid amount due",
+   "usable": 0
+  }
+ ]
+}

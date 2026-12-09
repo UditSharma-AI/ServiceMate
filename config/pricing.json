@@ -1,0 +1,32 @@
+{
+  "note": "Assumptions for the monthly estimate. Token counts are measured; everything in this file is assumed or quoted.",
+  "reference_price": {
+    "label": "openai/gpt-oss-20b on Groq as quoted by a third-party page",
+    "input_usd_per_million": 0.075,
+    "output_usd_per_million": 0.3,
+    "source": "https://www.morphllm.com/groq-pricing (October 2026)",
+    "checked": "2026-12-07",
+    "status": "HISTORICAL. Used for the first cost estimate. Kept unchanged."
+  },
+  "official_price": {
+    "label": "openai/gpt-oss-20b on Groq, official documentation",
+    "input_usd_per_million": 0.17,
+    "cached_input_usd_per_million": 0.09,
+    "output_usd_per_million": 0.36,
+    "source": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+    "checked": "2026-12-09",
+    "status": "CURRENT. Check again before submitting; third-party pages dated November 2026 still showed 0.075 / 0.30."
+  },
+  "free_plan_limits": {
+    "requests_per_minute": 30,
+    "requests_per_day": 1000,
+    "tokens_per_minute": 8000,
+    "tokens_per_day": 200000,
+    "source": "https://console.groq.com/docs/rate-limits",
+    "checked": "2026-12-09"
+  },
+  "conversations_per_day": 1000,
+  "turns_per_conversation": 4,
+  "days_per_month": 30,
+  "why": "A utility with about 100,000 connections and 1% of them contacting chat on a given day; four turns is a typical meter submission with one other question."
+}

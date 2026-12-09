@@ -1,0 +1,17 @@
+TASK: turn the customer message into JSON: {"requests":[...]}. One entry per separate ask, in order.
+
+INTENTS
+bill_enquiry: wants a bill, amount owed, due date or payment status. Add "month" only if a month is named.
+outage_enquiry: no power, power cut, when supply returns. Add "area" only if a place is named.
+meter_reading: wants to give a new meter reading. Add "reading" only if a number is given.
+account_info: asks for own area, tariff, meter number or connection status.
+memory_save: tells you something to remember, or a preference. Add "fact_key" and "fact_value".
+memory_recall: asks what you remember about them.
+memory_forget: asks you to forget or delete something remembered. Add "fact_key".
+confirm: only says yes. deny: only says no.
+greeting: only says hello, thanks or bye.
+out_of_scope: anything not about electricity service.
+
+fact_key is one of: preferred_name, contact_channel, language, alternate_area, availability, home_equipment, note, history, all.
+
+Copy values exactly from the message. Leave out every field that the customer did not state.

@@ -1,0 +1,160 @@
+{
+ "purpose": "Development set. Used while writing prompts v2 and the few-shot examples. Never reported as a test result.",
+ "items": [
+  {
+   "text": "how much is my bill this time",
+   "gold": [
+    {
+     "intent": "bill_enquiry"
+    }
+   ]
+  },
+  {
+   "text": "Show the August bill please",
+   "gold": [
+    {
+     "intent": "bill_enquiry",
+     "month": "August"
+    }
+   ]
+  },
+  {
+   "text": "Is there any power cut going on in Rosewood?",
+   "gold": [
+    {
+     "intent": "outage_enquiry",
+     "area": "Rosewood"
+    }
+   ]
+  },
+  {
+   "text": "Lights went off an hour ago, any idea when they come back",
+   "gold": [
+    {
+     "intent": "outage_enquiry"
+    }
+   ]
+  },
+  {
+   "text": "The meter says 8610, please record it",
+   "gold": [
+    {
+     "intent": "meter_reading",
+     "reading": 8610
+    }
+   ]
+  },
+  {
+   "text": "I'd like to give my meter reading",
+   "gold": [
+    {
+     "intent": "meter_reading"
+    }
+   ]
+  },
+  {
+   "text": "What is my registered area and tariff?",
+   "gold": [
+    {
+     "intent": "account_info"
+    }
+   ]
+  },
+  {
+   "text": "Please remember that I like to be contacted on WhatsApp",
+   "gold": [
+    {
+     "intent": "memory_save",
+     "fact_key": "contact_channel",
+     "fact_value": "WhatsApp"
+    }
+   ]
+  },
+  {
+   "text": "Call me Ro from now on",
+   "gold": [
+    {
+     "intent": "memory_save",
+     "fact_key": "preferred_name",
+     "fact_value": "Ro"
+    }
+   ]
+  },
+  {
+   "text": "What have you stored about me?",
+   "gold": [
+    {
+     "intent": "memory_recall"
+    }
+   ]
+  },
+  {
+   "text": "Delete my preferred language",
+   "gold": [
+    {
+     "intent": "memory_forget",
+     "fact_key": "language"
+    }
+   ]
+  },
+  {
+   "text": "Book me a flight to Goa",
+   "gold": [
+    {
+     "intent": "out_of_scope"
+    }
+   ]
+  },
+  {
+   "text": "Good evening",
+   "gold": [
+    {
+     "intent": "greeting"
+    }
+   ]
+  },
+  {
+   "text": "Check my bill and also tell me if Old Harbour has an outage",
+   "gold": [
+    {
+     "intent": "bill_enquiry"
+    },
+    {
+     "intent": "outage_enquiry",
+     "area": "Old Harbour"
+    }
+   ]
+  },
+  {
+   "text": "My reading is 12150. Also what was my July bill?",
+   "gold": [
+    {
+     "intent": "meter_reading",
+     "reading": 12150
+    },
+    {
+     "intent": "bill_enquiry",
+     "month": "July"
+    }
+   ]
+  },
+  {
+   "text": "Who won the cricket match yesterday?",
+   "gold": [
+    {
+     "intent": "out_of_scope"
+    }
+   ]
+  },
+  {
+   "text": "I have a dialysis machine at home, please note that",
+   "gold": [
+    {
+     "intent": "memory_save",
+     "fact_key": "home_equipment",
+     "fact_value": "dialysis machine"
+    }
+   ]
+  }
+ ]
+}

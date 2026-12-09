@@ -1,0 +1,169 @@
+{
+ "customer": "C1004",
+ "facts": [
+  [
+   "home_equipment",
+   "insulin refrigerator",
+   "2026-09-02"
+  ],
+  [
+   "contact_channel",
+   "WhatsApp",
+   "2026-11-10"
+  ],
+  [
+   "preferred_name",
+   "Kab",
+   "2026-06-01"
+  ],
+  [
+   "language",
+   "Hindi",
+   "2026-07-15"
+  ],
+  [
+   "availability",
+   "after 6 pm on weekdays",
+   "2026-08-20"
+  ],
+  [
+   "alternate_area",
+   "Rosewood",
+   "2026-05-12"
+  ],
+  [
+   "note",
+   "gate is locked on Sundays",
+   "2026-10-05"
+  ],
+  [
+   "note",
+   "dog in the front yard",
+   "2026-04-18"
+  ]
+ ],
+ "events": [
+  [
+   "bill",
+   "Checked the 2026-08 bill",
+   "2026-09-03",
+   0.3
+  ],
+  [
+   "bill",
+   "Checked the 2026-09 bill",
+   "2026-10-04",
+   0.3
+  ],
+  [
+   "bill",
+   "Checked the 2026-10 bill",
+   "2026-11-12",
+   0.3
+  ],
+  [
+   "outage",
+   "Asked about the active outage in Maple Heights",
+   "2026-07-21",
+   0.6
+  ],
+  [
+   "outage",
+   "Asked about the active outage in Rosewood",
+   "2026-11-14",
+   0.6
+  ],
+  [
+   "meter_reading",
+   "Submitted meter reading 40100, reference MR-202609-AAAAAA",
+   "2026-09-10",
+   0.8
+  ],
+  [
+   "meter_reading",
+   "Meter reading not accepted (implausible)",
+   "2026-10-10",
+   0.5
+  ],
+  [
+   "meter_reading",
+   "Submitted meter reading 40500, reference MR-202610-BBBBBB",
+   "2026-10-11",
+   0.8
+  ]
+ ],
+ "queries": [
+  [
+   "The power has failed, is it an outage?",
+   [
+    "home_equipment"
+   ]
+  ],
+  [
+   "How will you notify me with updates?",
+   [
+    "contact_channel"
+   ]
+  ],
+  [
+   "Which language should you write in?",
+   [
+    "language"
+   ]
+  ],
+  [
+   "When can a technician visit me at home?",
+   [
+    "availability"
+   ]
+  ],
+  [
+   "Is there an outage at my shop in the other area?",
+   [
+    "alternate_area"
+   ]
+  ],
+  [
+   "What was the reference of my last submitted meter reading?",
+   [
+    "event:MR-202610-BBBBBB"
+   ]
+  ],
+  [
+   "Was any meter reading not accepted before?",
+   [
+    "event:not accepted"
+   ]
+  ],
+  [
+   "What name should you call me?",
+   [
+    "preferred_name"
+   ]
+  ],
+  [
+   "Did I ask about the Maple Heights outage earlier?",
+   [
+    "event:Maple Heights"
+   ]
+  ],
+  [
+   "Is the gate open on Sunday?",
+   [
+    "note:gate"
+   ]
+  ],
+  [
+   "Is there a dog at the property?",
+   [
+    "note:dog"
+   ]
+  ],
+  [
+   "I need priority restoration for a medical device",
+   [
+    "home_equipment"
+   ]
+  ]
+ ]
+}

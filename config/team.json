@@ -1,0 +1,11 @@
+{
+  "github_url": "PENDING: repository link with faculty access",
+  "video_url": "PENDING: Microsoft Stream link with faculty access",
+  "variant_calculation": "PENDING: the instruction document lists a variant table (Group 139 = V31) but gives no formula. If the course page gives one, show it here with all four BITS IDs.",
+  "members": [
+    {"bits_id": "PENDING", "name": "PENDING", "suggested": "Architecture, LLM adapters, prompts, structured output", "suggested_files": "agent/llm.py, agent/understanding.py, agent/schemas.py, prompts/", "files": "PENDING", "commits": "PENDING", "reviewed": "PENDING", "video": "PENDING"},
+    {"bits_id": "PENDING", "name": "PENDING", "suggested": "Database, electricity tools, ReAct loop, transaction safety", "suggested_files": "database/, tools/, agent/react.py", "files": "PENDING", "commits": "PENDING", "reviewed": "PENDING", "video": "PENDING"},
+    {"bits_id": "PENDING", "name": "PENDING", "suggested": "Conversation state, memory, V31 context manager", "suggested_files": "memory/, context/, agent/conversation.py", "files": "PENDING", "commits": "PENDING", "reviewed": "PENDING", "video": "PENDING"},
+    {"bits_id": "PENDING", "name": "PENDING", "suggested": "Evaluation, model comparison, UI, report", "suggested_files": "evaluation/, app.py, dashboard.py, reports/", "files": "PENDING", "commits": "PENDING", "reviewed": "PENDING", "video": "PENDING"}
+  ]
+}

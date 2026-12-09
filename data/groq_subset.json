@@ -1,0 +1,8 @@
+{
+  "purpose": "Fixed subset of data/test_cases.json for the GPT-OSS 20B experiment. All 53 cases would need about 160 requests; the team allows 50. Chosen on 2026-12-09, before any GPT-OSS result existed.",
+  "rule": "Eight held-out cases, one for each kind of difficulty, plus the V31 edge case. The two held-out cases that Qwen3-0.6B failed (H10, H11) are included on purpose. Expected outcomes are the original ones.",
+  "expected_requests": 23,
+  "expected_requests_source": "calls made by Qwen3-0.6B on the same cases in logs/final_run.jsonl; GPT-OSS may need more if an answer has to be repeated",
+  "cases": ["H03", "H06", "H07", "H08", "H09", "H10", "H11", "H12", "TC40"],
+  "not_covered": "duplicates, interrupted work and returning customers over three dates. These are checked in code and by the historical runs, and cost too many requests."
+}

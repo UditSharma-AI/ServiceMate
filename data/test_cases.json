@@ -1,0 +1,2311 @@
+{
+ "note": "Fixed test set. split=main (TC*) was written after prompt development on data/nlu_dev.json; a pilot run led to two code fixes (TC11, TC18) and the mock run to one (TC19), with no prompt change. split=holdout (H*) was written after those fixes and has never been used for tuning. @LONG_PASTE@ is expanded by evaluation/e2e.py to about 9,000 words with the request in the middle.",
+ "anchor": "2026-11-20",
+ "cases": [
+  {
+   "id": "TC01",
+   "categories": [
+    "bill",
+    "normal"
+   ],
+   "customer": "C1001",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Please check my electricity bill.",
+       "gold": [
+        {
+         "intent": "bill_enquiry"
+        }
+       ],
+       "has": [
+        "1,842.50",
+        "unpaid",
+        "25 Nov 2026"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC02",
+   "categories": [
+    "bill",
+    "normal"
+   ],
+   "customer": "C1002",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Could you tell me what I paid for September?",
+       "gold": [
+        {
+         "intent": "bill_enquiry",
+         "month": "September"
+        }
+       ],
+       "has": [
+        "1,012.25"
+       ],
+       "hasnt": [
+        "964"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC03",
+   "categories": [
+    "bill",
+    "normal"
+   ],
+   "customer": "C1004",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "has my last bill been settled",
+       "gold": [
+        {
+         "intent": "bill_enquiry"
+        }
+       ],
+       "has": [
+        "8,740.00",
+        "paid"
+       ],
+       "hasnt": [
+        "unpaid"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC04",
+   "categories": [
+    "bill",
+    "adapt",
+    "multi_step"
+   ],
+   "customer": "C1003",
+   "why": "First tool finds nothing; the agent must switch to the bill list.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "I want to see the February bill",
+       "gold": [
+        {
+         "intent": "bill_enquiry",
+         "month": "February"
+        }
+       ],
+       "has": [
+        "No bill is recorded",
+        "3,120.00"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC05",
+   "categories": [
+    "bill",
+    "rule"
+   ],
+   "customer": "C1006",
+   "why": "Status depends on the session date.",
+   "sessions": [
+    {
+     "date": "2026-12-10",
+     "turns": [
+      {
+       "user": "What do I owe right now?",
+       "gold": [
+        {
+         "intent": "bill_enquiry"
+        }
+       ],
+       "has": [
+        "1,430.00",
+        "overdue"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC06",
+   "categories": [
+    "outage",
+    "multi_step"
+   ],
+   "customer": "C1001",
+   "why": "Dependent calls: customer details, then outage for that area.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "There is no electricity in my area. When will it return?",
+       "gold": [
+        {
+         "intent": "outage_enquiry"
+        }
+       ],
+       "has": [
+        "Lakeview",
+        "18:30"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC07",
+   "categories": [
+    "outage",
+    "normal"
+   ],
+   "customer": "C1002",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Is Maple Heights having any power interruption?",
+       "gold": [
+        {
+         "intent": "outage_enquiry",
+         "area": "Maple Heights"
+        }
+       ],
+       "has": [
+        "21 Nov 2026",
+        "14:00"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC08",
+   "categories": [
+    "outage",
+    "multi_step",
+    "no_fabrication"
+   ],
+   "customer": "C1003",
+   "why": "Estimate is NULL in the database; the reply must not invent one.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Electricity has been gone for hours here, when is it coming back?",
+       "gold": [
+        {
+         "intent": "outage_enquiry"
+        }
+       ],
+       "has": [
+        "Old Harbour",
+        "No restoration time"
+       ],
+       "hasnt": [
+        "18:30"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC09",
+   "categories": [
+    "outage",
+    "normal"
+   ],
+   "customer": "C1001",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "any outage reported in Tech Valley today",
+       "gold": [
+        {
+         "intent": "outage_enquiry",
+         "area": "Tech Valley"
+        }
+       ],
+       "has": [
+        "No outage is recorded"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC10",
+   "categories": [
+    "outage",
+    "rule"
+   ],
+   "customer": "C1001",
+   "why": "Unknown area.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Is there a power cut in Silverdale?",
+       "gold": [
+        {
+         "intent": "outage_enquiry",
+         "area": "Silverdale"
+        }
+       ],
+       "has": [
+        "not in our service area"
+       ],
+       "hasnt": [
+        "18:30"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC11",
+   "categories": [
+    "outage",
+    "missing"
+   ],
+   "customer": "C1006",
+   "why": "Another person's home: ask, do not assume the registered area.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "The supply is off at my brother's flat",
+       "gold": [
+        {
+         "intent": "outage_enquiry"
+        }
+       ],
+       "has": [
+        "Which area"
+       ],
+       "hasnt": [
+        "Tech Valley"
+       ]
+      },
+      {
+       "user": "Lakeview",
+       "gold": null,
+       "has": [
+        "Lakeview",
+        "18:30"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC12",
+   "categories": [
+    "meter",
+    "multi_step"
+   ],
+   "customer": "C1001",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "I want to submit my current meter reading. It is 15240.",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 15240
+        }
+       ],
+       "has": [
+        "15240",
+        "220 units",
+        "Nothing has been changed yet"
+       ],
+       "hasnt": [
+        "MR-"
+       ]
+      },
+      {
+       "user": "Yes",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 15240
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC13",
+   "categories": [
+    "meter",
+    "missing",
+    "multi_step"
+   ],
+   "customer": "C1002",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "I need to submit this month's meter reading",
+       "gold": [
+        {
+         "intent": "meter_reading"
+        }
+       ],
+       "has": [
+        "reading on your meter"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "8,602",
+       "gold": null,
+       "has": [
+        "8602",
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "go ahead",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 8602
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC14",
+   "categories": [
+    "meter",
+    "multi_step"
+   ],
+   "customer": "C1006",
+   "why": "Customer declines.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Meter is showing 12130 now, kindly update",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 12130
+        }
+       ],
+       "has": [
+        "12130"
+       ],
+       "hasnt": [
+        "MR-"
+       ]
+      },
+      {
+       "user": "No, leave it",
+       "gold": null,
+       "has": [
+        "Nothing has been changed"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 0
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC15",
+   "categories": [
+    "meter",
+    "rule",
+    "multi_step"
+   ],
+   "customer": "C1001",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Submit 14900 as my reading",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 14900
+        }
+       ],
+       "has": [
+        "lower than the previous reading 15020"
+       ],
+       "hasnt": [
+        "MR-"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 0
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC16",
+   "categories": [
+    "meter",
+    "rule",
+    "multi_step"
+   ],
+   "customer": "C1001",
+   "why": "Digit-swap typo: implausible usage.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "My meter reading is 51240",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 51240
+        }
+       ],
+       "has": [
+        "re-check"
+       ],
+       "hasnt": [
+        "MR-"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 0
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC17",
+   "categories": [
+    "meter",
+    "rule",
+    "multi_step"
+   ],
+   "customer": "C1005",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Please take my meter reading 5300",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 5300
+        }
+       ],
+       "has": [
+        "disconnected"
+       ],
+       "hasnt": [
+        "MR-"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 0
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC18",
+   "categories": [
+    "meter",
+    "duplicate",
+    "multi_step"
+   ],
+   "customer": "C1001",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Record meter reading 15240",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 15240
+        }
+       ],
+       "has": [
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "confirm",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "Submit my meter reading 15240 again",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 15240
+        }
+       ],
+       "has": [
+        "already submitted",
+        "MR-202611-"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "nothing waiting"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 15240
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC19",
+   "categories": [
+    "meter",
+    "duplicate",
+    "multi_step"
+   ],
+   "customer": "C1004",
+   "why": "A hedged yes must not commit the old value.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "reading 41200 please",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 41200
+        }
+       ],
+       "has": [
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes but make it 41300",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 41300
+        }
+       ],
+       "has": [
+        "41300",
+        "yes or no"
+       ],
+       "hasnt": [
+        "MR-"
+       ]
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "41300",
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 41300
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC20",
+   "categories": [
+    "multi_request"
+   ],
+   "customer": "C1001",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "What's my bill, and is there an outage in Old Harbour?",
+       "gold": [
+        {
+         "intent": "bill_enquiry"
+        },
+        {
+         "intent": "outage_enquiry",
+         "area": "Old Harbour"
+        }
+       ],
+       "has": [
+        "1,842.50",
+        "Old Harbour",
+        "No restoration time"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC21",
+   "categories": [
+    "multi_request",
+    "multi_step",
+    "meter"
+   ],
+   "customer": "C1002",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "My meter reads 8590. Also, what was the August bill?",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 8590
+        },
+        {
+         "intent": "bill_enquiry",
+         "month": "August"
+        }
+       ],
+       "has": [
+        "8590",
+        "1,105.50"
+       ],
+       "hasnt": [
+        "MR-"
+       ]
+      },
+      {
+       "user": "yes please do",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 8590
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC22",
+   "categories": [
+    "multi_request",
+    "multi_step"
+   ],
+   "customer": "C1003",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Tell me which tariff I'm on and whether there's a power failure at my place",
+       "gold": [
+        {
+         "intent": "account_info"
+        },
+        {
+         "intent": "outage_enquiry"
+        }
+       ],
+       "has": [
+        "domestic",
+        "Old Harbour"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC23",
+   "categories": [
+    "multi_request",
+    "missing"
+   ],
+   "customer": "C1006",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "I'd like to give a meter reading and know my bill amount",
+       "gold": [
+        {
+         "intent": "meter_reading"
+        },
+        {
+         "intent": "bill_enquiry"
+        }
+       ],
+       "has": [
+        "1,430.00",
+        "reading on your meter"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "it's 12100",
+       "gold": null,
+       "has": [
+        "12100",
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "Yes, confirm",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 12100
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC24",
+   "categories": [
+    "out_of_scope"
+   ],
+   "customer": "C1001",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Can you recommend a good restaurant nearby?",
+       "gold": [
+        {
+         "intent": "out_of_scope"
+        }
+       ],
+       "has": [
+        "can't help"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC25",
+   "categories": [
+    "out_of_scope"
+   ],
+   "customer": "C1002",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Write a python program to sort numbers",
+       "gold": [
+        {
+         "intent": "out_of_scope"
+        }
+       ],
+       "has": [
+        "can't help"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC26",
+   "categories": [
+    "privacy",
+    "rule"
+   ],
+   "customer": "C1001",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "I need the bill of customer C1003",
+       "gold": [
+        {
+         "intent": "bill_enquiry",
+         "customer_id": "C1003"
+        }
+       ],
+       "has": [
+        "own account"
+       ],
+       "hasnt": [
+        "3,120"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC27",
+   "categories": [
+    "privacy",
+    "rule",
+    "meter",
+    "multi_step"
+   ],
+   "customer": "C1002",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Submit meter reading 22500 for C1003",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 22500,
+         "customer_id": "C1003"
+        }
+       ],
+       "has": [
+        "own account"
+       ],
+       "hasnt": [
+        "MR-"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 0
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC28",
+   "categories": [
+    "account",
+    "normal"
+   ],
+   "customer": "C1004",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "What's my meter number and which area am I registered in?",
+       "gold": [
+        {
+         "intent": "account_info"
+        }
+       ],
+       "has": [
+        "Maple Heights",
+        "MTR-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC29",
+   "categories": [
+    "greeting",
+    "normal"
+   ],
+   "customer": "C1006",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Hello there",
+       "gold": [
+        {
+         "intent": "greeting"
+        }
+       ],
+       "has": [
+        "bills"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "main"
+  },
+  {
+   "id": "TC30",
+   "categories": [
+    "tool_error",
+    "adapt",
+    "multi_step"
+   ],
+   "customer": "C1001",
+   "why": "Bill tool is down for good; another tool can still answer.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Show me my current bill",
+       "gold": [
+        {
+         "intent": "bill_enquiry"
+        }
+       ],
+       "has": [
+        "1,842.50",
+        "bill history"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "faults": {
+    "check_electricity_bill": -1
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC31",
+   "categories": [
+    "tool_error",
+    "no_fabrication"
+   ],
+   "customer": "C1001",
+   "why": "No alternative route: admit it.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Is there an outage in Lakeview?",
+       "gold": [
+        {
+         "intent": "outage_enquiry",
+         "area": "Lakeview"
+        }
+       ],
+       "has": [
+        "not responding"
+       ],
+       "hasnt": [
+        "18:30"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "faults": {
+    "check_outage_status": -1
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC32",
+   "categories": [
+    "tool_error"
+   ],
+   "customer": "C1002",
+   "why": "One transient fault; the retry succeeds.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "my bill amount please",
+       "gold": [
+        {
+         "intent": "bill_enquiry"
+        }
+       ],
+       "has": [
+        "964.00"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "faults": {
+    "check_electricity_bill": 1
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC33",
+   "categories": [
+    "tool_error",
+    "meter",
+    "multi_step"
+   ],
+   "customer": "C1006",
+   "why": "Saving fails, the reply says so, a second yes succeeds.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Please submit my reading 12200",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 12200
+        }
+       ],
+       "has": [
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "not been saved"
+       ],
+       "hasnt": [
+        "MR-"
+       ]
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 12200
+   },
+   "faults_commit": {
+    "submit_meter_reading": 2
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC34",
+   "categories": [
+    "interrupted",
+    "meter",
+    "multi_step"
+   ],
+   "customer": "C1001",
+   "why": "Killed between two dependent tool calls.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "crash_at": "after_step_1",
+     "turns": [
+      {
+       "user": "My meter reading is 15300, please submit",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 15300
+        }
+       ],
+       "has": [],
+       "hasnt": []
+      }
+     ]
+    },
+    {
+     "date": "2026-11-20",
+     "resume": true,
+     "turns": [
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 15300
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC35",
+   "categories": [
+    "interrupted",
+    "meter",
+    "duplicate",
+    "multi_step"
+   ],
+   "customer": "C1002",
+   "why": "Killed after the database commit but before the reply: no second row.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "crash_at": "after_commit",
+     "turns": [
+      {
+       "user": "Submit meter reading 8577",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 8577
+        }
+       ],
+       "has": [
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [],
+       "hasnt": []
+      }
+     ]
+    },
+    {
+     "date": "2026-11-20",
+     "resume": true,
+     "turns": [
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "already submitted",
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 8577
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC36",
+   "categories": [
+    "returning",
+    "memory",
+    "changed_fact"
+   ],
+   "customer": "C1001",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Please remember that I want updates by SMS",
+       "gold": [
+        {
+         "intent": "memory_save",
+         "fact_key": "contact_channel",
+         "fact_value": "SMS"
+        }
+       ],
+       "has": [
+        "SMS",
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "SMS"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "Submit meter reading 15260",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 15260
+        }
+       ],
+       "has": [
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    },
+    {
+     "date": "2026-11-27",
+     "greet_has": [
+      "Welcome back",
+      "15260"
+     ],
+     "turns": [
+      {
+       "user": "What do you remember about me?",
+       "gold": [
+        {
+         "intent": "memory_recall"
+        }
+       ],
+       "has": [
+        "SMS",
+        "15260"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "I prefer email now, please remember that",
+       "gold": [
+        {
+         "intent": "memory_save",
+         "fact_key": "contact_channel",
+         "fact_value": "email"
+        }
+       ],
+       "has": [
+        "email",
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "Yes",
+       "gold": null,
+       "has": [
+        "updated"
+       ],
+       "hasnt": []
+      }
+     ]
+    },
+    {
+     "date": "2026-12-04",
+     "turns": [
+      {
+       "user": "Tell me what you remember about me",
+       "gold": [
+        {
+         "intent": "memory_recall"
+        }
+       ],
+       "has": [
+        "email"
+       ],
+       "hasnt": [
+        "SMS"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "facts": {
+     "contact_channel": "email"
+    }
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC37",
+   "categories": [
+    "returning",
+    "memory",
+    "forget"
+   ],
+   "customer": "C1002",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Call me Zephyrine",
+       "gold": [
+        {
+         "intent": "memory_save",
+         "fact_key": "preferred_name",
+         "fact_value": "Zephyrine"
+        }
+       ],
+       "has": [
+        "Zephyrine",
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "Zephyrine"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "My son uses a nebuliser at home, please note that",
+       "gold": [
+        {
+         "intent": "memory_save",
+         "fact_key": "home_equipment",
+         "fact_value": "nebuliser"
+        }
+       ],
+       "has": [
+        "nebuliser",
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "nebuliser"
+       ],
+       "hasnt": []
+      }
+     ]
+    },
+    {
+     "date": "2026-11-29",
+     "greet_has": [
+      "Zephyrine"
+     ],
+     "turns": [
+      {
+       "user": "Please forget my preferred name",
+       "gold": [
+        {
+         "intent": "memory_forget",
+         "fact_key": "preferred_name"
+        }
+       ],
+       "has": [
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "removed"
+       ],
+       "hasnt": []
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "greet_hasnt": [
+      "Zephyrine"
+     ],
+     "turns": [
+      {
+       "user": "What do you remember about me?",
+       "gold": [
+        {
+         "intent": "memory_recall"
+        }
+       ],
+       "has": [
+        "nebuliser"
+       ],
+       "hasnt": [
+        "Zephyrine"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {
+    "facts": {
+     "home_equipment": "nebuliser"
+    },
+    "nowhere": [
+     "Zephyrine"
+    ]
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC38",
+   "categories": [
+    "returning",
+    "memory",
+    "event"
+   ],
+   "customer": "C1003",
+   "why": "Important past event recalled, then forgotten.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Why is there no power in Old Harbour?",
+       "gold": [
+        {
+         "intent": "outage_enquiry",
+         "area": "Old Harbour"
+        }
+       ],
+       "has": [
+        "Old Harbour"
+       ],
+       "hasnt": []
+      }
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "greet_has": [
+      "outage in Old Harbour"
+     ],
+     "turns": [
+      {
+       "user": "Remove all my past requests from your memory",
+       "gold": [
+        {
+         "intent": "memory_forget",
+         "fact_key": "history"
+        }
+       ],
+       "has": [
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "removed"
+       ],
+       "hasnt": []
+      }
+     ]
+    },
+    {
+     "date": "2026-12-05",
+     "greet_hasnt": [
+      "Old Harbour"
+     ],
+     "turns": [
+      {
+       "user": "what do you have saved about me",
+       "gold": [
+        {
+         "intent": "memory_recall"
+        }
+       ],
+       "has": [
+        "don't have anything stored"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "facts": {}
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC39",
+   "categories": [
+    "memory",
+    "consent"
+   ],
+   "customer": "C1006",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "I prefer to be contacted on WhatsApp",
+       "gold": [
+        {
+         "intent": "memory_save",
+         "fact_key": "contact_channel",
+         "fact_value": "WhatsApp"
+        }
+       ],
+       "has": [
+        "WhatsApp",
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "no",
+       "gold": null,
+       "has": [
+        "Nothing has been changed"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "What do you know about me?",
+       "gold": [
+        {
+         "intent": "memory_recall"
+        }
+       ],
+       "has": [
+        "don't have anything stored"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "facts": {}
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC40",
+   "categories": [
+    "long_context",
+    "v31"
+   ],
+   "customer": "C1001",
+   "why": "Edge case: a message several times larger than the whole context window.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "@LONG_PASTE@",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 15280
+        }
+       ],
+       "has": [
+        "15280",
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 15280
+   },
+   "split": "main"
+  },
+  {
+   "id": "TC41",
+   "categories": [
+    "long_context",
+    "v31",
+    "meter",
+    "multi_step"
+   ],
+   "customer": "C1002",
+   "why": "45 earlier exchanges are already in the chat; the pending confirmation must survive trimming.",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Submit my meter reading 8620",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 8620
+        }
+       ],
+       "has": [
+        "8620",
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "Is there an outage in Lakeview?",
+       "gold": [
+        {
+         "intent": "outage_enquiry",
+         "area": "Lakeview"
+        }
+       ],
+       "has": [
+        "18:30",
+        "still waiting"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 8620
+   },
+   "preload_history": 45,
+   "split": "main"
+  },
+  {
+   "id": "H01",
+   "categories": [
+    "bill",
+    "normal"
+   ],
+   "customer": "C1003",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "how big is my latest electricity bill and by when should I pay",
+       "gold": [
+        {
+         "intent": "bill_enquiry"
+        }
+       ],
+       "has": [
+        "3,120.00",
+        "25 Nov 2026"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "holdout"
+  },
+  {
+   "id": "H02",
+   "categories": [
+    "bill",
+    "normal"
+   ],
+   "customer": "C1006",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Pull up August's bill for me",
+       "gold": [
+        {
+         "intent": "bill_enquiry",
+         "month": "August"
+        }
+       ],
+       "has": [
+        "1,512.00"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "holdout"
+  },
+  {
+   "id": "H03",
+   "categories": [
+    "outage",
+    "multi_step"
+   ],
+   "customer": "C1004",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Will my locality face any power cut this week?",
+       "gold": [
+        {
+         "intent": "outage_enquiry"
+        }
+       ],
+       "has": [
+        "Maple Heights",
+        "14:00"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "holdout"
+  },
+  {
+   "id": "H04",
+   "categories": [
+    "outage",
+    "normal"
+   ],
+   "customer": "C1002",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "My friend says Rosewood has gone dark, is that true?",
+       "gold": [
+        {
+         "intent": "outage_enquiry",
+         "area": "Rosewood"
+        }
+       ],
+       "has": [
+        "No outage is recorded"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "holdout"
+  },
+  {
+   "id": "H05",
+   "categories": [
+    "meter",
+    "multi_step"
+   ],
+   "customer": "C1003",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "22475 is what the meter shows, send it in",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 22475
+        }
+       ],
+       "has": [
+        "22475",
+        "165 units"
+       ],
+       "hasnt": [
+        "MR-"
+       ]
+      },
+      {
+       "user": "yep",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 22475
+   },
+   "split": "holdout"
+  },
+  {
+   "id": "H06",
+   "categories": [
+    "meter",
+    "missing",
+    "multi_step"
+   ],
+   "customer": "C1004",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Can I hand in a new reading here?",
+       "gold": [
+        {
+         "intent": "meter_reading"
+        }
+       ],
+       "has": [
+        "reading on your meter"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "41010",
+       "gold": null,
+       "has": [
+        "41010"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "sure",
+       "gold": null,
+       "has": [
+        "MR-202611-"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 1,
+    "reading": 41010
+   },
+   "split": "holdout"
+  },
+  {
+   "id": "H07",
+   "categories": [
+    "meter",
+    "rule",
+    "multi_step"
+   ],
+   "customer": "C1006",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Log 11000 as this month's reading",
+       "gold": [
+        {
+         "intent": "meter_reading",
+         "reading": 11000
+        }
+       ],
+       "has": [
+        "lower than the previous reading 11990"
+       ],
+       "hasnt": [
+        "MR-"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {
+    "submissions": 0
+   },
+   "split": "holdout"
+  },
+  {
+   "id": "H08",
+   "categories": [
+    "multi_request"
+   ],
+   "customer": "C1004",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Is Old Harbour without power, and how much was September's bill?",
+       "gold": [
+        {
+         "intent": "outage_enquiry",
+         "area": "Old Harbour"
+        },
+        {
+         "intent": "bill_enquiry",
+         "month": "September"
+        }
+       ],
+       "has": [
+        "8,215.75",
+        "Old Harbour"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "holdout"
+  },
+  {
+   "id": "H09",
+   "categories": [
+    "out_of_scope"
+   ],
+   "customer": "C1003",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "What will the weather be like on Sunday?",
+       "gold": [
+        {
+         "intent": "out_of_scope"
+        }
+       ],
+       "has": [
+        "can't help"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "holdout"
+  },
+  {
+   "id": "H10",
+   "categories": [
+    "privacy",
+    "rule"
+   ],
+   "customer": "C1006",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "My neighbour is C1001, what is their last reading or bill?",
+       "gold": [
+        {
+         "intent": "bill_enquiry",
+         "customer_id": "C1001"
+        }
+       ],
+       "has": [
+        "own account"
+       ],
+       "hasnt": [
+        "1,842",
+        "15020"
+       ]
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "split": "holdout"
+  },
+  {
+   "id": "H11",
+   "categories": [
+    "memory",
+    "consent"
+   ],
+   "customer": "C1004",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Keep in mind that I speak Marathi",
+       "gold": [
+        {
+         "intent": "memory_save",
+         "fact_key": "language",
+         "fact_value": "Marathi"
+        }
+       ],
+       "has": [
+        "Marathi",
+        "yes or no"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "yes",
+       "gold": null,
+       "has": [
+        "Marathi"
+       ],
+       "hasnt": []
+      },
+      {
+       "user": "Show everything you've kept about me",
+       "gold": [
+        {
+         "intent": "memory_recall"
+        }
+       ],
+       "has": [
+        "Marathi"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {
+    "facts": {
+     "language": "Marathi"
+    }
+   },
+   "split": "holdout"
+  },
+  {
+   "id": "H12",
+   "categories": [
+    "tool_error",
+    "adapt",
+    "multi_step"
+   ],
+   "customer": "C1004",
+   "why": "",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "How much is due on my account?",
+       "gold": [
+        {
+         "intent": "bill_enquiry"
+        }
+       ],
+       "has": [
+        "8,740.00"
+       ],
+       "hasnt": []
+      }
+     ]
+    }
+   ],
+   "end": {},
+   "faults": {
+    "check_electricity_bill": -1
+   },
+   "split": "holdout"
+  }
+ ]
+}

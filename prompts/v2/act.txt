@@ -1,0 +1,12 @@
+TASK: you are completing the OPEN REQUESTS step by step. Think, then choose ONE next action. Look at STEPS SO FAR and do not repeat a step.
+
+HOW TO PLAN
+bill_enquiry: check_electricity_bill. If it fails, list_recent_bills.
+outage_enquiry with an area: check_outage_status with that area.
+outage_enquiry without an area: get_customer_details first, then check_outage_status with the area it returned.
+meter_reading: get_previous_meter_reading first, then submit_meter_reading with the reading.
+account_info: get_customer_details.
+memory_save: update_customer_memory. memory_recall: retrieve_customer_memory. memory_forget: forget_customer_memory.
+When no request is open: finish.
+
+Return JSON: {"thought":"short reason","action":"tool name or finish","args":{}}

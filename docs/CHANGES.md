@@ -1,0 +1,40 @@
+# Changes from the first version (commit 5bd0516)
+
+**Why.** The first version needed `llama-cpp-python`, which did not install on Windows without a compiler. The team decided to use GPT-OSS 20B on Groq's free plan as its only production model, with at most 50 requests in total.
+
+## Findings of the audit
+
+- All headline figures of the report were recounted from `logs/final_run.jsonl` and match.
+- The report's cost estimate used a third-party price ($0.075 / $0.30). Groq's own page says $0.17 / $0.36. Recalculated; the old figure is kept and labelled.
+- "Python 3.13.18" in the report is the development computer, not Prayogshala. Now stated.
+- The README promised Python 3.11, but a pinned package needed 3.12. Fixed and tested.
+- If the model was unreachable, the agent could answer from keyword rules without saying so. Now it reports the failure and changes nothing.
+
+## Added
+
+| File | Purpose |
+|---|---|
+| `agent/usage.py`, `config/groq_allowance.json` | request allowance and usage records |
+| `data/groq_subset.json` | the nine cases for GPT-OSS |
+| `requirements-local.txt` | optional local models |
+| `scripts/check_env.py`, `scripts/api_usage.py` | environment check; usage summary |
+| `evaluation/compare_runs.py`, `reports/regression.json`, `logs/regression_local_2026-12-09.jsonl` | proof that the agent is unchanged |
+| `tests/test_groq.py` | 31 tests |
+| `docs/SETUP_WINDOWS.md`, `docs/SETUP_PRAYOGSHALA.md`, `docs/CHANGES.md`, `.gitattributes` | guides; line endings |
+
+## Changed
+
+| File | Change |
+|---|---|
+| `agent/llm.py` | `GroqProvider` replaces the general API adapter; local library loaded only when a local model is chosen; adapters refuse prompts that the context manager did not build |
+| `agent/conversation.py` | model failures are shown to the user; usage details are logged |
+| `context/context_manager.py`, `context/tokens.py` | safety margin for hosted models; 0 for local ones, so local prompts are identical |
+| `evaluation/run_all.py`, `e2e.py`, `nlu.py`, `analyze.py` | provider-aware stages, `--suite groq`, `--resume`, protection of the historical log, both prices |
+| `app.py`, `dashboard.py` | model and allowance display, clearer errors |
+| `config/settings.py`, `config/pricing.json`, `.env.example`, `.gitignore`, `requirements.txt` | Groq as default, official price, split dependencies |
+| `reports/`, `README.md`, `docs/`, `CONTRIBUTIONS.md` | documentation |
+| `database/db.py`, `agent/logger.py`, `memory_exp.py`, `settings_exp.py`, some scripts and tests | UTF-8, line endings and temporary files on Windows only |
+
+## Not changed
+
+Prompts, tools, business rules, database schema and data, memory, understanding, ReAct loop, replies, all 53 test cases and their expected results, ratings, screenshots, transcripts, and `logs/final_run.jsonl`.

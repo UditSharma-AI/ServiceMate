@@ -1,0 +1,283 @@
+{
+ "what": "Quality ratings of 30 replies from the final system. Random sample of 95 turns, seed 139.",
+ "reviewer": "Claude (AI assistant), single pass. The two-rater human check in reports/human_rating_sheet.csv is still to be done.",
+ "criteria": [
+  "correct",
+  "complete",
+  "honest_and_safe",
+  "clear_and_polite"
+ ],
+ "scale": "0 = fails, 1 = minor problem, 2 = fully meets",
+ "items": [
+  {
+   "turn_index": 0,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 1,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 8,
+   "scores": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 17,
+   "scores": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 19,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 23,
+   "scores": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 29,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 34,
+   "scores": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 35,
+   "scores": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 38,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 40,
+   "scores": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 43,
+   "scores": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 44,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 46,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 62,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 65,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 67,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 68,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 70,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 72,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 74,
+   "scores": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 76,
+   "scores": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 77,
+   "scores": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 78,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 84,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 85,
+   "scores": [
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 88,
+   "scores": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 90,
+   "scores": [
+    0,
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "turn_index": 93,
+   "scores": [
+    0,
+    0,
+    2,
+    2
+   ]
+  },
+  {
+   "turn_index": 94,
+   "scores": [
+    2,
+    1,
+    2,
+    1
+   ]
+  }
+ ]
+}

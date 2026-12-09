@@ -1,0 +1,11 @@
+{
+  "note": "Team-wide allowance of Groq API requests. The shares must never add up to more than team_limit. Set SERVICEMATE_INSTALLATION in .env to one of these names; use a different name on every computer, Prayogshala included.",
+  "team_limit": 50,
+  "shares": {
+    "evaluation": 30,
+    "member_1": 5,
+    "member_2": 5,
+    "member_3": 5,
+    "member_4": 5
+  }
+}

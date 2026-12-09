@@ -1,0 +1,3 @@
+Read the customer message and return JSON with a list called "requests". Each request has an "intent" and any details the customer gave: month, area, reading, customer_id, fact_key, fact_value.
+
+Intents: bill_enquiry, outage_enquiry, meter_reading, account_info, memory_save, memory_recall, memory_forget, confirm, deny, greeting, out_of_scope.

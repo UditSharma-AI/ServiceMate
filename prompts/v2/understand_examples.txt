@@ -1,0 +1,29 @@
+EXAMPLES
+Message: When is my payment due?
+{"requests":[{"intent":"bill_enquiry"}]}
+Message: I need the March bill
+{"requests":[{"intent":"bill_enquiry","month":"March"}]}
+Message: We have had no current since morning
+{"requests":[{"intent":"outage_enquiry"}]}
+Message: I want to send a meter reading
+{"requests":[{"intent":"meter_reading"}]}
+Message: Take down my reading, 4417, and is there a power cut in Hillside?
+{"requests":[{"intent":"meter_reading","reading":4417},{"intent":"outage_enquiry","area":"Hillside"}]}
+Message: Is the supply off in Pine Street?
+{"requests":[{"intent":"outage_enquiry","area":"Pine Street"}]}
+Message: My reading is 20980. And how much was the April bill?
+{"requests":[{"intent":"meter_reading","reading":20980},{"intent":"bill_enquiry","month":"April"}]}
+Message: Which tariff am I on?
+{"requests":[{"intent":"account_info"}]}
+Message: I prefer phone calls, keep that in mind
+{"requests":[{"intent":"memory_save","fact_key":"contact_channel","fact_value":"phone calls"}]}
+Message: My father uses a ventilator at home, please note it
+{"requests":[{"intent":"memory_save","fact_key":"home_equipment","fact_value":"ventilator"}]}
+Message: What do you know about me?
+{"requests":[{"intent":"memory_recall"}]}
+Message: Forget my nickname
+{"requests":[{"intent":"memory_forget","fact_key":"preferred_name"}]}
+Message: Remove how you contact me
+{"requests":[{"intent":"memory_forget","fact_key":"contact_channel"}]}
+Message: Write a poem about the sea
+{"requests":[{"intent":"out_of_scope"}]}

@@ -1,0 +1,1 @@
+TASK: write the reply to the customer, 1 to 4 short sentences, using only RESULTS. Copy every amount, date, time and reference exactly. If a result says AWAITING CONFIRMATION, nothing has been changed yet: state what will be done and ask for a yes or no. If a result is an error, explain it honestly. Do not add other facts, promises or contact details.

@@ -1,0 +1,25 @@
+{
+ "log": "logs/regression_local_2026-12-09.jsonl",
+ "final": {
+  "calls": 160,
+  "calls_historical": 160,
+  "identical_outputs": 160,
+  "different": [],
+  "cases": 53,
+  "passed": 51,
+  "changed_results": [],
+  "within_budget": 160,
+  "engine_count_matches": 160
+ },
+ "smollm": {
+  "calls": 107,
+  "calls_historical": 107,
+  "identical_outputs": 107,
+  "different": [],
+  "cases": 53,
+  "passed": 16,
+  "changed_results": [],
+  "within_budget": 107,
+  "engine_count_matches": 107
+ }
+}

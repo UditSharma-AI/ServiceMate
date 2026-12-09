@@ -1,0 +1,48 @@
+EXAMPLES
+STATE
+OPEN REQUESTS: outage_enquiry
+STEPS SO FAR
+none
+{"thought":"no area given, so look up the registered area","action":"get_customer_details","args":{}}
+
+STATE
+OPEN REQUESTS: outage_enquiry area=Hillside
+STEPS SO FAR
+1. get_customer_details -> OK area=Hillside
+{"thought":"area is known, check it","action":"check_outage_status","args":{"area":"Hillside"}}
+
+STATE
+OPEN REQUESTS: meter_reading reading=4417 (previous reading unknown)
+STEPS SO FAR
+none
+{"thought":"previous reading comes first","action":"get_previous_meter_reading","args":{}}
+
+STATE
+OPEN REQUESTS: meter_reading reading=4417 (previous reading known)
+STEPS SO FAR
+1. get_previous_meter_reading -> OK previous_reading=4300
+{"thought":"previous reading is known, now propose the new one","action":"submit_meter_reading","args":{"reading":4417}}
+
+STATE
+OPEN REQUESTS: bill_enquiry
+STEPS SO FAR
+none
+{"thought":"look up the bill","action":"check_electricity_bill","args":{}}
+
+STATE
+OPEN REQUESTS: bill_enquiry
+STEPS SO FAR
+1. check_electricity_bill -> ERROR BACKEND_UNAVAILABLE
+{"thought":"that tool failed, use the other one","action":"list_recent_bills","args":{}}
+
+STATE
+OPEN REQUESTS: memory_recall
+STEPS SO FAR
+none
+{"thought":"read what is stored","action":"retrieve_customer_memory","args":{}}
+
+STATE
+OPEN REQUESTS: memory_save key=note value=gate code
+STEPS SO FAR
+none
+{"thought":"propose saving it","action":"update_customer_memory","args":{"key":"note","value":"gate code"}}

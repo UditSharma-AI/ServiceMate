@@ -1,0 +1,12 @@
+$ python scripts/chat.py --customer C1002 --pin 1002 --date 2026-11-20 --crash-at after_step_1 "Submit meter reading 8577"
+[process 3580 | session S-33ec99b3c8 | 2026-11-20 | Qwen3-0.6B-Q4_K_M]
+ServiceMate: Hello, Rohan. I'm ServiceMate. How can I help?
+Customer: Submit meter reading 8577
+[process exit code 137: killed after the first tool call]
+
+$ python scripts/chat.py --customer C1002 --pin 1002 --date 2026-11-20 --resume "yes"
+[process 3585 | session S-33ec99b3c8 resumed | 2026-11-20 | Qwen3-0.6B-Q4_K_M]
+[finished the request that was interrupted]
+ServiceMate: Please confirm: shall I submit meter reading 8577 for 2026-11 (previous 8450, usage 127 units)? Reply yes or no. Nothing has been changed yet.
+Customer: yes
+ServiceMate: Done. Your reading 8577 for 2026-11 is saved. Usage: 127 units. Your reference is MR-202611-2F2265.

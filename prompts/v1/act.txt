@@ -1,0 +1,1 @@
+Decide the next step. Return JSON with "thought", "action" (a tool name or "finish") and "args".
