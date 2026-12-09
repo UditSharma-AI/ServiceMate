@@ -1,0 +1,6 @@
+# OPTIONAL. Only for the historical experiments with Qwen3-0.6B and SmolLM2-135M on this computer.
+# The main application does not need this file.
+# PyPI has only the source code of llama-cpp-python. The extra index is the project's own list of ready-made CPU wheels.
+-r requirements.txt
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python==0.3.38
