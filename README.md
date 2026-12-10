@@ -2,7 +2,20 @@
 
 An electricity customer service agent that reads and changes a real database, remembers customers between visits, and never sends a model more than 3,000 tokens.
 
-BITS Pilani, M.Tech AI and ML, AIMLCZG521 Conversational AI, Group Assignment 1. Group 139, variant **V31**: electricity customer service with the *small context window* challenge.
+BITS Pilani WILP, M.Tech AI and ML, AIMLCZG521 Conversational AI, Group Assignment 1. **Group 139 → variant V31** (variant table, Section 5.3 of the instructions): electricity customer service with the *small context window* challenge. Repository: https://github.com/UditSharma-AI/ServiceMate
+
+| Name | BITS ID | Agreed share |
+|---|---|---|
+| Udit Sharma | 2025AB05319 | 25% |
+| Ankur Ashit Sarkar | 2025AA05809 | 25% |
+| Ritu Saxena | 2025AB05142 | 25% |
+| Soumya Jha | 2025AA05216 | 25% |
+
+Equal shares as agreed by the team (to be confirmed by all four members); responsibilities and evidence per member are in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). Demo video: [LINK TO BE ADDED TOMORROW].
+
+**Problem.** Customers contact an electricity supplier mostly to ask what they owe, whether there is an outage, and to give a meter reading. A chatbot for this must not invent amounts, change billing data without consent, show another customer's account or claim a change that did not happen, and in V31 every model prompt, including 400 tokens reserved for the reply, must fit in 3,000 tokens.
+
+**Technologies.** Python 3.11 to 3.14, Streamlit, SQLite, Pydantic, our own ReAct loop (no agent framework), GPT-OSS 20B on Groq (production), Qwen3-0.6B and SmolLM2-135M through llama.cpp (experiments), pytest.
 
 | Customer asks | ServiceMate does |
 |---|---|
@@ -30,7 +43,9 @@ python -m streamlit run dashboard.py --server.port 8502       developer dashboar
 python scripts/chat.py --customer C1001 --pin 1001 --trace    terminal, with steps and token counts
 ```
 
-Sign in as any customer from C1001 to C1012; the PIN is the four digits of the ID. The database is created on first start. `python -m database.seed --force` makes a fresh one.
+Sign in as any customer from C1001 to C1012; the PIN is the four digits of the ID (all customers are synthetic). The database is created on first start. `python -m database.seed --force` makes a fresh one.
+
+Sample questions: "Please check my electricity bill", "Is there an outage in my area?", "My meter reading is 15240" then "yes", "Please remember that I prefer SMS", "What do you remember about me?", "Forget my contact channel". The sidebar shows the context used for each reply against the 2,600 + 400 token budget, and "What was kept and cut for the last reply".
 
 ## The model
 
@@ -78,7 +93,9 @@ python -m evaluation.run_all --suite groq --log logs/groq_run.jsonl      GPT-OSS
 python -m evaluation.analyze --log logs/groq_run.jsonl --out reports/groq
 python -m evaluation.run_all                      historical local experiments again, about 1.5 hours, needs requirements-local.txt
 python -m evaluation.analyze                      logs/final_run.jsonl -> reports/results.json
-python -m reports.generate_report                 -> reports/report.pdf
+python -m evaluation.run_all --stages e2e_regression --log logs/<new>.jsonl   development cases R01-R07 (needs the Qwen model)
+python -m evaluation.test_table --log logs/final_run.jsonl                     one row per test case, from any run log
+python -m reports.word.export_docx                -> reports/ServiceMate_Final_Project_Report.docx and reports/report.pdf
 ```
 
 Unavailable models are skipped with a message and never replaced by another one. Each run has its own log.
@@ -87,9 +104,54 @@ Unavailable models are skipped with a message and never replaced by another one.
 |---|---|
 | `logs/final_run.jsonl`: Qwen3-0.6B 51 of 53, SmolLM2-135M 16 of 53, all prompt, memory and V31 experiments | historical, unedited, never written to again. SHA-256 `c16cacdd...4563`, full value in the report |
 | `logs/regression_local_2026-12-09.jsonl`: the same local test after the changes for Groq | shows that the agent still behaves the same |
-| `logs/groq_run.jsonl`: GPT-OSS 20B | **does not exist yet.** Needs the team's key |
+| `logs/rerun_local_2026-12-10.jsonl`: after the SMS, H10 and H11 fixes: development cases R01–R07, all 53 cases again, understanding experiments again with masking | new results, kept apart from the run of record |
+| `logs/windows_session_2026-12-09.jsonl`: the application on Windows (Python 3.14), first with mock rules, then one bill enquiry answered by GPT-OSS 20B through Groq | a smoke test, not an evaluation: 3 Groq requests, correct answer |
+| `logs/groq_run.jsonl`: GPT-OSS 20B on the nine fixed cases | **does not exist yet.** Run it with the `evaluation` share |
 
 All 53 cases would need about 160 Groq requests. `data/groq_subset.json` therefore fixes 9 of them, chosen before any GPT-OSS result existed, and compares them with the stored Qwen and SmolLM2 results for the same cases.
+
+## Results so far
+
+| What | Result | Source |
+|---|---|---|
+| End-to-end test cases, Qwen3-0.6B, final run of record (7 Dec 2026) | 51 of 53 passed (41 of 41 main, 10 of 12 held-out; H10, H11 failed) | `docs/TEST_RESULTS.md` |
+| After the fixes of 10 Dec 2026 (SMS, H10, H11), Qwen3-0.6B | development cases R01–R07: 7 of 7; re-run of all 53 cases: 53 of 53. Not a held-out result: those cases had been seen | `logs/rerun_local_2026-12-10.jsonl`, `reports/rerun_2026-12-10.json` |
+| BITS Prayogshala (GPU lab, 10 Dec 2026, teammate's Qwen3 version) | scenarios 0–7 as expected; 64 tests passed, 65 after the SMS fix; 9 screenshots | `assets/evidence_prayogshala/`, `assets/screenshots_prayogshala/`, `docs/EVIDENCE_INDEX.md` |
+| End-to-end test cases, SmolLM2-135M | 16 of 53 | same log |
+| ReAct against a fixed workflow, 24 multi-step cases | 24 against 21 | same log |
+| V31 budget | 2,017 of 2,017 logged prompts within 2,600 input tokens; largest 2,112 | same log |
+| GPT-OSS 20B on Groq | one bill enquiry on Windows, correct; first JSON answer rejected by Groq, second accepted; Groq counted 1,258 and 1,146 prompt tokens where we had estimated 1,393 and 1,317 | `logs/rerun_local_2026-12-10.jsonl`: after the SMS, H10 and H11 fixes: development cases R01–R07, all 53 cases again, understanding experiments again with masking | new results, kept apart from the run of record |
+| `logs/windows_session_2026-12-09.jsonl` |
+| GPT-OSS 20B, nine fixed cases | PENDING | |
+| Automated tests, final code | 106 passed with the local model file present (105 passed, 1 skipped without it) | `python -m pytest` |
+
+## Known limitations
+
+- GPT-OSS 20B, the production model, has answered only one real request so far. All accuracy figures are from Qwen3-0.6B.
+- Two held-out cases failed in the run of record (H10: another customer's account; H11: "show everything you've kept about me"). Both are fixed and pass in the re-run, but the held-out result of record stays 10 of 12: a fixed case is no longer unseen.
+- A saved language preference (for example Marathi) is stored and recalled, but replies are in English only; the reply says so.
+- Requests with several parts are understood exactly 71% of the time by Qwen3-0.6B.
+- Test sentences were written by the team; English only; retrieval is keyword based.
+- The 50-request limit holds only if every computer uses its own share name.
+- The BITS Prayogshala evidence was produced with the local Qwen3 version; the Groq version has not been run there.
+
+## Project structure
+
+```
+app.py, dashboard.py          customer app and developer dashboard (Streamlit)
+agent/                        conversation manager, understanding, ReAct loop, replies, model adapters, usage limit
+context/                      V31 context manager and token counters
+tools/, database/, memory/    9 tools, SQLite schema and synthetic data, long-term memory and redaction
+prompts/v1, prompts/v2        system prompts and examples
+evaluation/                   experiments and analysis
+data/                         53 test cases, development and extra sentences, memory queries, reviews
+logs/                         unedited run logs
+reports/                      results.json, figures, generated report
+docs/                         setup guides, test plan and results, compliance, evidence index, demo guide, changes
+assets/                       Prayogshala screenshots and console evidence; earlier development-computer evidence
+tests/                        automated tests
+scripts/                      terminal chat, environment check, usage, model download, packaging
+```
 
 ## How it fits together
 
@@ -114,7 +176,21 @@ A change cannot happen without a yes: write tools only return a preview, the pre
 
 - `docs/COMPLIANCE.md`: every requirement, where it is implemented, and its status. `docs/TEST_PLAN.md`: test coverage. `docs/DEMO_GUIDE.md`: commands for the video.
 - `docs/CHANGES.md`: what changed from the first version, and what did not.
-- `CONTRIBUTIONS.md`: to be completed by the four team members.
+- `CONTRIBUTIONS.md`: contribution matrix, kept in step with `config/team.json`.
+- `docs/EVIDENCE_INDEX.md`: every screenshot and console file with what it proves.
 - `scripts/package_submission.py`: builds `<BITS_ID>_V31_MP1.zip` from the `assignment-1` tag.
+
+## Report
+
+```
+python -m reports.word.export_docx                reports/ServiceMate_Final_Project_Report.docx (editable) and reports/report.pdf (the submitted report; needs LibreOffice)
+python -m reports.generate_report                 quick preview without Word or LibreOffice: reports/preview/report_preview.pdf (not submitted)
+```
+
+Both read the same numbers from `reports/results.json`, `reports/rerun_2026-12-10.json` and the logs, and the team details from `config/team.json`. The Word export needs Node.js and `npm install docx` in `reports/word/`. To add the video link, change `video_url` in `config/team.json` and run the commands again, or edit the first page of the Word file.
+
+## AI assistance
+
+The code, tests, experiments and report drafts were produced with substantial help from Claude (Anthropic), working from the team's specification. Each student must be able to explain and reproduce the part they claim.
 
 All customers, addresses, meters and areas are fictional. The code was written with substantial AI assistance; see the disclosure in the report and in `CONTRIBUTIONS.md`.

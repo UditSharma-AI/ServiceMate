@@ -12,7 +12,7 @@ from agent.usage import AllowanceError, UsageTracker, merge
 from evaluation.analyze import completed_stages
 from config.settings import CONTEXT_LIMIT, INPUT_BUDGET, RESPONSE_RESERVE, ROOT
 
-BLUE, ORANGE, AQUA, INK, MUTED = "#257de0", "#f47230", "#00b894", "#191919", "#666666"
+SLATE, LIGHT, INK, MUTED = "#46505c", "#a9aeb5", "#25282c", "#6b7078"   # neutral palette, matches .streamlit/config.toml
 st.set_page_config(page_title="ServiceMate developer dashboard", page_icon="🛠", layout="wide")
 st.title("ServiceMate developer dashboard")
 st.caption("For the project team. Every figure is read from a JSONL log; personal details are redacted before logging.")
@@ -51,7 +51,7 @@ except AllowanceError as e:
     st.error(str(e))
 logs = sorted((ROOT / "logs").glob("*.jsonl"), key=lambda p: -p.stat().st_mtime)
 if not logs:
-    st.info("No logs yet. Use the customer app, or run: python -m evaluation.run_all")
+    st.caption("No logs yet. Use the customer app, or run: python -m evaluation.run_all")
     st.stop()
 path = st.selectbox("Log file", logs, format_func=lambda p: p.name)
 ev = load(str(path), path.stat().st_mtime)
@@ -61,7 +61,7 @@ if any(e["event"] == "stage_start" for e in ev):
         st.caption("Not counted, because the stage was cut off: " + ", ".join(f"{c['stage']} ({c['events']} events)" for c in cut_off))
 calls = pd.json_normalize([e for e in ev if e["event"] == "llm_call"], max_level=1)
 if calls.empty:
-    st.info("This log has no model calls yet.")
+    st.caption("This log has no model calls yet.")
     st.stop()
 if "provider_kind" in calls and (calls.provider_kind == "mock").any():
     st.warning("This log contains mock-provider calls. They are not experimental results.")
@@ -75,7 +75,7 @@ tools = pd.DataFrame([e for e in sel if e["event"] == "tool_call"])
 
 
 def style(fig: go.Figure, y: str, x: str) -> go.Figure:
-    fig.update_layout(template="plotly_white", height=320, margin=dict(l=10, r=10, t=10, b=10), font=dict(color=INK), xaxis_title=x, yaxis_title=y,
+    fig.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", height=320, margin=dict(l=10, r=10, t=10, b=10), font=dict(color=INK), xaxis_title=x, yaxis_title=y,
                       legend=dict(orientation="h", y=1.12), hovermode="x unified")
     return fig
 
@@ -90,20 +90,20 @@ k[4].metric("Tool calls that succeeded", f"{tools.ok.mean():.0%}" if len(tools) 
 t1, t2, t3, t4, t5 = st.tabs(["Context budget", "Latency and tokens", "Tools and memory", "Results", "Call inspector"])
 with t1:
     f = go.Figure()
-    f.add_scatter(x=calls.index, y=calls["context.tokens_before"], name="Before trimming", mode="lines", line=dict(color=ORANGE, width=2))
-    f.add_scatter(x=calls.index, y=calls["context.tokens_after"], name="Sent to the model", mode="lines", line=dict(color=BLUE, width=2))
+    f.add_scatter(x=calls.index, y=calls["context.tokens_before"], name="Before trimming", mode="lines", line=dict(color=LIGHT, width=2, dash="dot"))
+    f.add_scatter(x=calls.index, y=calls["context.tokens_after"], name="Sent to the model", mode="lines", line=dict(color=SLATE, width=2))
     f.add_hline(y=INPUT_BUDGET, line=dict(color=MUTED, dash="dash", width=1), annotation_text=f"input budget {INPUT_BUDGET}")
     st.plotly_chart(style(f, "Tokens", "Model call"), width="stretch")
     st.caption(f"Limit {CONTEXT_LIMIT} = {INPUT_BUDGET} input + {RESPONSE_RESERVE} reserved for the reply.")
     sec = pd.DataFrame(list(calls["context.sections"])).mean().round(0).sort_values()
-    f = go.Figure(go.Bar(x=sec.values, y=sec.index, orientation="h", marker_color=BLUE, text=sec.values, textposition="outside"))
+    f = go.Figure(go.Bar(x=sec.values, y=sec.index, orientation="h", marker_color=SLATE, text=sec.values, textposition="outside"))
     st.markdown("**Average share of the prompt, by section**")
     st.plotly_chart(style(f, "", "Tokens"), width="stretch")
 with t2:
     g = calls.groupby("role").agg(calls=("latency_s", "size"), median_latency_s=("latency_s", "median"), p95_latency_s=("latency_s", lambda s: s.quantile(.95)),
                                   input_tokens=("input_tokens", "mean"), output_tokens=("output_tokens", "mean")).round(2)
     st.dataframe(g, width="stretch")
-    f = go.Figure(go.Histogram(x=calls.latency_s, nbinsx=40, marker=dict(color=BLUE, line=dict(color="white", width=2))))
+    f = go.Figure(go.Histogram(x=calls.latency_s, nbinsx=40, marker=dict(color=SLATE, line=dict(color="white", width=2))))
     st.plotly_chart(style(f, "Calls", "Latency in seconds"), width="stretch")
 with t3:
     if len(tools):
@@ -113,7 +113,7 @@ with t3:
         st.markdown("**Memory operations** (values are redacted)")
         st.dataframe(tools[tools.tool.str.contains("memory")][["ts", "customer", "session_date", "tool", "phase", "ok"]], hide_index=True, width="stretch")
     else:
-        st.info("No tool calls in this selection.")
+        st.caption("No tool calls in this selection.")
 with t4:
     cases = pd.DataFrame([e for e in ev if e["event"] == "case_result"])
     if len(cases):
@@ -121,7 +121,7 @@ with t4:
         st.dataframe(s, width="stretch")
         st.dataframe(cases[["config", "case_id", "categories", "passed", "replies_ok", "end_state", "wall_s"]], hide_index=True, width="stretch")
     else:
-        st.info("This log has no test-case results. Open logs/final_run.jsonl.")
+        st.caption("This log has no test-case results. Open logs/final_run.jsonl.")
 with t5:
     i = st.number_input("Call number", 0, len(calls) - 1, 0)
     row = calls.iloc[int(i)]

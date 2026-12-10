@@ -15,6 +15,7 @@ from database.seed import seed
 from memory.long_term import FACTS, LongTermMemory
 
 st.set_page_config(page_title="ServiceMate", page_icon="⚡", layout="wide")
+BOT, USER = ":material/bolt:", ":material/person:"    # neutral icons; colours come from .streamlit/config.toml
 S = Settings()
 
 
@@ -49,7 +50,7 @@ def model_panel(sb, p) -> None:
 def login() -> None:
     _, mid, _ = st.columns([1, 1.2, 1])
     with mid:
-        st.title("⚡ ServiceMate")
+        st.title("ServiceMate")
         st.write("Electricity customer service. Check a bill, look up an outage or submit a meter reading.")
         c = connect(S.db_path)
         ids = [r["customer_id"] for r in c.execute("SELECT customer_id FROM customers ORDER BY customer_id")]
@@ -77,7 +78,7 @@ def say(text: str) -> None:
 
 def sidebar(m: ConversationManager) -> None:
     sb = st.sidebar
-    sb.title("⚡ ServiceMate")
+    sb.title("ServiceMate")
     me = m.conn.execute("SELECT c.*, a.name area FROM customers c JOIN areas a USING(area_id) WHERE customer_id=?", (m.cid,)).fetchone()
     sb.markdown(f"**{me['name']}**  \n{m.cid}, {me['area']}  \nSession date: {m.today:%d %b %Y}")
     subs = m.conn.execute("SELECT * FROM meter_submissions WHERE customer_id=? ORDER BY submitted_at DESC", (m.cid,)).fetchall()
@@ -158,12 +159,12 @@ def chat(m: ConversationManager) -> None:
                     st.stop()
                 st.session_state.last = [{"step": n, **c.audit_dict()} for n, c in r.contexts]
                 st.rerun()
-        with st.chat_message("assistant", avatar="⚡"):
+        with st.chat_message("assistant", avatar=BOT):
             if st.session_state.get("greet_for") != m.state.session_id:     # fixed for the visit; a restart computes it again from the database
                 st.session_state.update(greet_for=m.state.session_id, greet=m.greeting())
             st.write(st.session_state.greet)
         for h in m.history():
-            with st.chat_message(h.role, avatar="⚡" if h.role == "assistant" else None):
+            with st.chat_message(h.role, avatar=BOT if h.role == "assistant" else USER):
                 st.write(shorten(h.text))
     pend = m.pending()
     if pend:
@@ -179,10 +180,10 @@ def chat(m: ConversationManager) -> None:
     context_panel(st.session_state.get("last"))
     text = st.chat_input("Type your message") or st.session_state.pop("queued", None)
     if text:
-        with st.chat_message("user"):
+        with st.chat_message("user", avatar=USER):
             st.write(shorten(text))
         try:
-            with provider(S.provider)[1], st.chat_message("assistant", avatar="⚡"), st.spinner("Checking..."):
+            with provider(S.provider)[1], st.chat_message("assistant", avatar=BOT), st.spinner("Checking..."):
                 r = m.handle(text)
             st.session_state.last = [{"step": n, **c.audit_dict()} for n, c in r.contexts]
             st.rerun()

@@ -51,8 +51,11 @@ def ok(text, pin=900, pout=60, reasoning=20, why="stop"):
                      "usage": {"prompt_tokens": pin, "completion_tokens": pout, "total_tokens": pin + pout, "completion_tokens_details": {"reasoning_tokens": reasoning}}}
 
 
-def err(status, message="x", code="c", **headers):
-    return status, headers, {"error": {"message": message, "type": "t", "code": code}}
+def err(status, message="x", code="c", failed_generation=None, **headers):
+    e = {"message": message, "type": "t", "code": code}
+    if failed_generation is not None:
+        e["failed_generation"] = failed_generation
+    return status, headers, {"error": e}
 
 
 def allowance(tmp, limit=50, **shares):
@@ -141,7 +144,9 @@ def test_timeout_and_no_network(tmp_path, server):
 
 
 @pytest.mark.parametrize("reply,words,status", [(ok("", why="length"), "cut off", "INCOMPLETE"), (ok('{"requests":[{"int', why="length"), "cut off", "INCOMPLETE"), (ok("  "), "no text", "EMPTY"),
-                                                (err(400, "Generated JSON does not match the expected schema", "json_validate_failed"), "schema", "BAD_OUTPUT")])
+                                                (err(400, "Generated JSON does not match the expected schema", "json_validate_failed"), "did not match", "BAD_OUTPUT"),
+                                                (err(400, "Failed to validate JSON", "json_validate_failed", ""), "did not match", "BAD_OUTPUT"),
+                                                (err(400, "Failed to validate JSON", "json_validate_failed", "max completion tokens reached before generating a valid document"), "400-token reserve", "BAD_OUTPUT")])
 def test_incomplete_answers_are_never_used(tmp_path, server, reply, words, status):
     server.script = [reply]
     p = groq(tmp_path, server)
@@ -331,3 +336,17 @@ def test_source_has_no_key_and_only_one_place_calls_a_hosted_model():
     py = [f for f in root.rglob("*.py") if not {"venv", ".venv"} & set(f.parts) and f.parent.name != "tests"]
     assert [f.name for f in py if "chat.completions.create" in f.read_text(encoding="utf-8")] == ["llm.py"]
     assert not [f for f in py if "gsk_x" in f.read_text(encoding="utf-8")]
+
+
+def test_rejected_output_is_checked_by_us_instead_of_paying_for_a_second_request(tmp_path, db, server, monkeypatch):
+    """Groq sometimes rejects strict JSON and returns it as failed_generation. Our own validation decides; one request instead of two."""
+    monkeypatch.setattr(llm, "TOKENS_PER_MINUTE", 10**9)     # pacing is tested elsewhere
+    raw = json.dumps({"requests": [nulls(intent="bill_enquiry")]})
+    server.script = [err(400, "Generated JSON does not match the expected schema", "json_validate_failed", raw), ok(json.dumps({"thought": "x", "action": "check_electricity_bill", "args": {}}))]
+    m = chat(tmp_path, db, groq(tmp_path, server))
+    r = m.handle("What is my bill?")
+    assert "1,842.50" in r.reply and len(server.seen) == 2 == m.p.tracker.used
+    assert [x["status"] for x in m.p.tracker.rows()] == ["SCHEMA_REJECTED", "OK"]
+    server.script = [err(400, "x", "json_validate_failed", '{"requests": "nonsense"}'), ok(raw)]      # unusable: the normal recovery ladder asks once more
+    assert m.handle("What is my bill?").understanding.source == "reprompt"
+    m.conn.close()
