@@ -152,6 +152,8 @@ def main() -> None:
         "e2e_workflow": (("qwen",), lambda: run_e2e("workflow", str(path), run_id)),
         "e2e_unoptimised": (("qwen",), lambda: run_e2e("unoptimised", str(path), run_id)),
         "e2e_smollm": (("smollm",), lambda: run_e2e("smollm", str(path), run_id)),
+        # development cases written after the final run for the fixes of 10 Dec 2026; not part of the 53 fixed cases
+        "e2e_regression": (("qwen",), lambda: run_e2e("final", str(path), run_id, cases_path=ROOT / "data" / "regression_cases.json")),
     }
     groq = {"groq_environment": (("groq",), lambda: environment(log, [P("groq")])), "groq_e2e": (("groq",), groq_e2e)}
     mock = {"mock_e2e": (("mock",), lambda: run_e2e("mock", str(path), run_id))}

@@ -1,7 +1,11 @@
-"""Build reports/report.pdf from reports/results.json and the run log.
+"""Report content and numbers, built from reports/results.json and the run logs.
+
+The submitted report is made by reports/word/export_docx.py, which runs build() and writes the Word file and reports/report.pdf.
+Running this module directly gives a quick preview, reports/preview/report_preview.pdf, that is not submitted.
 
     python -m reports.generate_report
-GPT-OSS figures appear only if reports/groq/results.json exists, which is made from a real Groq log. Screenshots in assets/prayogshala are added by themselves.
+GPT-OSS figures appear only if reports/groq/results.json exists, which is made from a real Groq log. Prayogshala screenshots and
+console evidence are listed in docs/evidence_index.json. Post-fix results come from reports/rerun_2026-12-10.json.
 Result figures are read from results.json or the log at build time. Team details come from config/team.json.
 The build fails if the main part is longer than 10 pages.
 """
@@ -57,19 +61,31 @@ def P(s, st=B):
     return Paragraph(s, st)
 
 
+TS = ParagraphStyle("ts", parent=B, fontSize=7.6, leading=9, spaceAfter=0)
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def evidence_text(path: Path, keep=None) -> str:
+    """Console evidence as recorded, without terminal colour codes. keep: optional filter on lines (for long files)."""
+    t = ANSI.sub("", path.read_text(encoding="utf-8"))
+    return "\n".join(x for x in t.splitlines() if keep is None or keep(x)) if keep else t
+
+
 def heads(h):
     return [P(h[0], H1), P(h[1], H2)] if isinstance(h, tuple) else [P(h, H2)] if h else []
 
 
-def tbl(rows, widths, cap=None, head=None, n=[0]):
-    data = [[P(str(c), TH if i == 0 else T) for c in r] for i, r in enumerate(rows)]
+def tbl(rows, widths, cap=None, head=None, n=[0], small=False):
+    st = TS if small else T
+    data = [[P(str(c), ParagraphStyle("ths", parent=st, fontName="CB", textColor=NAVY) if i == 0 else st) for c in r] for i, r in enumerate(rows)]
     t = Table(data, colWidths=[w * W for w in widths], repeatRows=1)
     t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, 0), 0.9, NAVY), ("LINEBELOW", (0, 1), (-1, -1), 0.4, RULE),
                            ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.6), ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 4)]))
     if not cap:
         return [t, Spacer(1, 6)]
     n[0] += 1
-    return [KeepTogether([*heads(head), P(f"<b>Table {n[0]}.</b> {cap}", ParagraphStyle("c2", parent=CAP, spaceAfter=2)), t]), Spacer(1, 7)]
+    capt = [*heads(head), P(f"<b>Table {n[0]}.</b> {cap}", ParagraphStyle("c2", parent=CAP, spaceAfter=2))]
+    return ([*capt, t] if small or len(rows) > 25 else [KeepTogether([*capt, t])]) + [Spacer(1, 7)]
 
 
 def fig(path, cap, width=1.0, head=None, n=[0]):
@@ -129,7 +145,8 @@ def subset_row(ev, config, ids):
             "input": round(mean(t["input_tokens"] for t in ts)), "output": round(mean(t["output_tokens"] for t in ts)), "median_s": median(lat)}
 
 
-def build(out=ROOT / "reports" / "report.pdf", groq=ROOT / "reports" / "groq" / "results.json"):
+def build(out=ROOT / "reports" / "preview" / "report_preview.pdf", groq=ROOT / "reports" / "groq" / "results.json"):
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
     R = json.loads((ROOT / "reports" / "results.json").read_text(encoding="utf-8"))
     team = json.loads((ROOT / "config" / "team.json").read_text(encoding="utf-8"))
     ev, _ = completed_stages([json.loads(x) for x in (ROOT / R["log_file"]).read_text(encoding="utf-8").split("\n") if x.strip()])
@@ -145,22 +162,26 @@ def build(out=ROOT / "reports" / "report.pdf", groq=ROOT / "reports" / "groq" / 
     GQ = json.loads(Path(groq).read_text(encoding="utf-8")) if Path(groq).exists() else None
     gev = completed_stages([json.loads(x) for x in (ROOT / GQ["log_file"]).read_text(encoding="utf-8").split("\n") if x.strip()])[0] if GQ else []
     now = R["cost_current"]
-    PR = sorted((ROOT / "assets" / "prayogshala").glob("*.png"))
     drop = lambda a, b: f"{100 * (1 - b / a):.0f}%"  # noqa: E731
     s = []
     # ---------------------------------------------------------------- page 1
+    RR = json.loads((ROOT / "reports" / "rerun_2026-12-10.json").read_text(encoding="utf-8")) if (ROOT / "reports" / "rerun_2026-12-10.json").exists() else None
     s += [P("ServiceMate: an electricity customer service agent with memory", ParagraphStyle("ti", parent=B, fontName="CB", fontSize=19, leading=23, textColor=NAVY, spaceAfter=3)),
-          P("Birla Institute of Technology &amp; Science, Pilani. M.Tech Artificial Intelligence and Machine Learning. AIMLCZG521 Conversational AI, Group Assignment 1.", ParagraphStyle("su", parent=B, textColor=MUTED, spaceAfter=6))]
-    s += tbl([["Group and variant", "Group 139, V31: Electricity customer service + Small context window"],
-              ["BITS IDs", escape(", ".join(m["bits_id"] for m in team["members"]))], ["Variant calculation", escape(team["variant_calculation"])],
-              ["GitHub", escape(team["github_url"])], ["Demo video", escape(team["video_url"])]], [0.2, 0.8])
-    s += [P("<b>Result in brief.</b> "
-            f"The final system passed {fin['passed']} of {fin['cases']} end-to-end test cases: {fin['main'][0]} of {fin['main'][1]} in the main set and {fin['holdout'][0]} of {fin['holdout'][1]} in a held-out set written after the last code fix and run once. "
-            f"All {BU['calls']:,} logged model calls stayed inside the 3,000-token limit, and our token count equalled the engine's count every time. These results were measured with Qwen3-0.6B, running locally. "
-            f"The main weaknesses are several requests in one message ({pc(few['final']['by_category']['multi_request']['exact'])} understood exactly) and free-form wording by so small a model, which is why replies are built from verified templates. "
-            "<b>The production application now uses GPT-OSS 20B on Groq's free plan</b>, so that it installs without a compiler. " + (
-                "Its results are in section 5(a)." if GQ else "Its accuracy has <b>not been measured yet</b> (PENDING, section 5(a)).")),
-          P("<b>AI assistance.</b> The code, tests, experiments and draft of this report were produced with substantial help from Claude (Anthropic), working from the team's written specification. The two quality reviews in sections 6 and 7 were also done by Claude, in a single pass, and still need human raters. "
+          P("BITS Pilani, Work Integrated Learning Programmes. M.Tech Artificial Intelligence and Machine Learning.<br/>AIMLCZG521 Conversational AI, Group Assignment 1", ParagraphStyle("su", parent=B, textColor=MUTED, spaceAfter=6))]
+    s += tbl([["Group and variant", f"<b>Group {team['group']} → Variant {team['variant']}</b>, read from the variant table in Section 5.3 of the instructions (no formula is given)"],
+              ["Domain and challenge", f"{escape(team['domain'])}. Challenge {escape(team['challenge'])}"],
+              ["GitHub", escape(team["github_url"])], ["Microsoft Stream video", escape(team["video_url"])]], [0.24, 0.76])
+    s += tbl([["Name", "BITS ID", "Share", "Responsibility (evidence in Appendix A)"]] +
+             [[escape(m["name"]), m["bits_id"], m["share"], escape(m["suggested"].split(" (built with")[0])] for m in team["members"]], [0.2, 0.15, 0.12, 0.53],
+             "Team members and agreed shares (equal, to be confirmed by all four members). Task 8 is marked on each student's own commits and demonstration.")
+    s += [P("<b>Problem and objectives.</b> Customers ask an electricity supplier what they owe, whether there is an outage, and to record a meter reading. ServiceMate answers these from a database through checked tools, never changes data without an explicit yes or twice, recovers from failures and restarts, remembers customers with consent, and keeps every model prompt within the V31 limit of 3,000 tokens including 400 reserved for the reply."),
+          P("<b>Result in brief.</b> "
+            f"In the final run (7 Dec 2026, Qwen3-0.6B running locally) the system passed {fin['passed']} of {fin['cases']} end-to-end cases: {fin['main'][0]} of {fin['main'][1]} in the main set and {fin['holdout'][0]} of {fin['holdout'][1]} in a held-out set written after the last fix and run once (H10 and H11 failed). "
+            f"All {BU['calls']:,} logged model calls stayed inside the 3,000-token limit. " + (
+                f"After that run we fixed three defects: SMS saved as a name (found on BITS Prayogshala), H10 and H11. New development cases pass {RR['regression']['passed']} of {RR['regression']['cases']}, and a re-run of the 53 cases with the fixed code passes {RR['rerun']['passed']} of {RR['rerun']['cases']}; the held-out figure of record stays {fin['holdout'][0]} of {fin['holdout'][1]}, because those cases have now been seen (section 7(c)). " if RR else "") +
+            "<b>The production application uses GPT-OSS 20B on Groq's free plan.</b> " + (
+                "Its results are in section 5(a)." if GQ else "It has answered one real enquiry correctly in a smoke test; its accuracy on the test cases is <b>not measured yet</b> (PENDING, section 5(a)).")),
+          P("<b>AI assistance.</b> The code, tests, experiments and draft of this report were produced with substantial help from Claude (Anthropic), working from the team's written specification. The two quality reviews in sections 6 and 7 were also done by Claude and still need human raters. "
             "Each student must be able to explain and reproduce the part they claim.")]
     # ---------------------------------------------------------------- 1
     s += [P("1. Design", H1), P("1(a) Service description", H2),
@@ -236,10 +257,10 @@ def build(out=ROOT / "reports" / "report.pdf", groq=ROOT / "reports" / "groq" / 
     mm_ = R["memory"]
     s += tbl([["Method (top 3 of 16 items)", "Right item found", "Mean reciprocal rank", "Tokens added to prompt"], *[[lab, pc(mm_[k]["hit_rate"]), f"{mm_[k]['mrr']:.2f}", str(mm_[k]["tokens"])] for lab, k in (("<b>Ranked (chosen)</b>", "hybrid"), ("Newest first", "recency"), ("Everything", "all"))]], [0.37, 0.2, 0.22, 0.21],
              "Retrieval on 12 questions. We wrote the questions and the index terms, so the perfect score shows the design works, not that it generalises to unexpected wording.")
-    s += [P("<b>Across sessions.</b> TC36 to TC38 each run three sessions on three dates, and each session is a new Python process. In TC36 “SMS” is replaced by “email”: the old value is overwritten, not archived. In TC37 a name is forgotten, and the test then searches the whole SQL dump and the raw database file: it is gone from facts, index, events, transcripts, saved state and pending actions. All three passed (transcript in Appendix B)."),
+    s += [P("<b>Across sessions.</b> TC36 to TC38 each run three sessions on three dates, and each session is a new Python process. In TC36 “SMS” is replaced by “email”: the old value is overwritten, not archived. In TC37 a name is forgotten, and the test then searches the whole SQL dump and the raw database file: it is gone from facts, index, events, transcripts, saved state and pending actions. All three passed (Prayogshala transcript E4 in Appendix C)."),
           P("4(d) Privacy rules", H2),
           P("Ask before saving any preference, and store nothing if the answer is no (TC39). Answer “What do you remember about me?” from the database itself, not from ranked retrieval or the model. Scope every query to the signed-in customer. Log a pseudonym, and redact names, contacts, IDs, meter numbers and memory values before writing. "
-            "<b>One gap:</b> the understanding-only experiments logged test labels unmasked (fictional values such as C1003), and failed test results list their expected strings. We did not edit the log. The code now masks both. The log lines written by the agent itself were scanned and contain no personal details.")]
+            "<b>One gap:</b> the understanding-only experiments logged test labels unmasked (fictional values such as C1003), and failed test results list their expected strings. We did not edit the log. The code now masks both, and the new runs of 10 Dec 2026 contain no customer ID or name (Appendix D). The log lines written by the agent itself were scanned and contain no personal details.")]
     se, sa = R["sections"]["understand"], R["sections"]["act"]
     lw, ls, lwf = cx[("long", "window_compact")], cx[("long", "summary_compact")], cx[("long", "window_full_budget")]
     s += tbl([["Part of the prompt", "Cap in tokens", "Understand, average", "Act, average", "When space runs short"], ["System rules and examples", "pinned", se["system"], sa["system"], "Never cut"], ["Tool definitions", "pinned", se["tools"], sa["tools"], "Never cut"], ["State and instruction", "pinned", se["state"] + se["instruction"], sa["state"] + sa["instruction"], "Never cut"],
@@ -269,6 +290,10 @@ def build(out=ROOT / "reports" / "report.pdf", groq=ROOT / "reports" / "groq" / 
     s += tbl([["Nine fixed cases", "Passed", "Failed", "Model calls", "Tokens per turn", "Median time"], *body], [0.29, 0.11, 0.24, 0.11, 0.14, 0.11],
              ("The same cases for all three models. Hosted time depends on the network and is not comparable with local time. Nine cases show problems, not small differences in accuracy." if GQ and len(ids) == len(sub["cases"]) else
               f"Partial run: {len(ids)} of {len(sub['cases'])} cases are finished." if GQ else "The GPT-OSS run needs the team's API key. No GPT-OSS figure in this report is estimated or copied from elsewhere."))
+    if not GQ:
+        s += [P("<b>What has been run with GPT-OSS 20B.</b> One bill enquiry on Windows on 9 Dec 2026 (logs/windows_session_2026-12-09.jsonl): the reply was correct. It took three Groq requests, because Groq rejected the first JSON answer against the strict schema; "
+                "Groq counted 1,258 and 1,146 prompt tokens where our estimate before the call was 1,393 and 1,317, so the estimate errs on the safe side. Since then a rejected answer is first checked by our own code before a second request is spent. This is a smoke test, not an evaluation. "
+                "The BITS Prayogshala evidence (Appendices B and C) uses the local Qwen3-0.6B model.")]
     if GQ:
         h = GQ["hosted"]
         s += [P(f"Groq reported {h['reported_input']:,} input and {h['reported_output']:,} output tokens ({h['reasoning']:,} of them reasoning) over the {h['calls']} answered requests of the finished cases. The log holds {h['logged_calls_all']} calls in all, of which {h['failed_all']} failed, were stopped by a limit or gave no usable answer. The largest reported prompt was {h['max_reported_prompt']:,} tokens and {h['reported_within_3000']} of {h['calls']} calls were within the V31 limits by Groq's own count. "
@@ -295,7 +320,7 @@ def build(out=ROOT / "reports" / "report.pdf", groq=ROOT / "reports" / "groq" / 
     s += fig(F / "context_per_turn.png", "Prompt size at every turn of the long conversation. The untrimmed prompt passes the budget at about turn 50.", 0.8)
     s += tbl([["Test", "Expected", "Actual"], ["Edge case TC40: request hidden in the middle of a paste of about 9,000 words", "Stay under 2,600, find the reading, save it", f"{big['context']['tokens_before']:,} tokens cut to {big['context']['tokens_after']:,}; 15280 found and saved"],
               ["TC41: reading awaiting confirmation after 45 earlier exchanges, then an unrelated question", "Pending reading survives trimming", "Confirmed and saved"], ["Pinned rules alone exceed the budget (unit test)", "Refuse to send", "ContextBudgetExceeded raised"]], [0.42, 0.28, 0.3], "V31 tests.")
-    s += [P("<b>What is cut is logged on every call</b> and shown in the app; Appendix D has an example. <b>The design decision it forced:</b> a pending change cannot live in the chat history, because history is what gets cut. It moved to its own database table, which also gave us restart recovery."),
+    s += [P("<b>What is cut is logged on every call</b> and shown in the app; Appendix C has an example. <b>The design decision it forced:</b> a pending change cannot live in the chat history, because history is what gets cut. It moved to its own database table, which also gave us restart recovery."),
           P("Own improvement: grounding guard", H2),
           P("The worst complaint in the brief is a bot that says something is done when it is not. The guard checks each model-written reply against the tool results: no number, date or reference that is not in them, key amounts present, no pending change described as done, and outage and payment status not contradicted. A failing reply is replaced by the template. "
             f"Claude reviewed all {G['replies']} model-written replies of the unoptimised run against the tool results, separately from the guard. <b>{G['false_before']} ({pc(G['false_before'] / G['replies'])}) said something false or misleading; the guard stopped {G['false_caught']}, leaving {G['false_after']} ({pc(G['false_after'] / G['replies'])}).</b> It also replaced {G['true_but_flagged']} acceptable or merely clumsy replies, which costs nothing but variety. "
@@ -311,48 +336,112 @@ def build(out=ROOT / "reports" / "report.pdf", groq=ROOT / "reports" / "groq" / 
               ["A stray “yes” with nothing pending became a meter reading", "Understand", "TC18, pilot", "Bare yes or no never goes to the model"],
               ["Model-written reply: “An outage has been reported” when none was", "Respond", "Development", "Guard now compares status, not only numbers"],
               ["A proposed nickname reached the log before consent", "Logging", "Unit test", "Proposed values are redacted too"],
-              ["H10 “My neighbour is C1001, what is their last reading or bill?” answered with a question about the customer's own meter", "Understand", "Held-out", "<b>Open.</b> Nothing leaked, but the answer is wrong"],
-              ["H11 “Show everything you've kept about me” was refused as out of scope", "Understand", "Held-out", "<b>Open.</b> Left unfixed so the held-out score stays honest"]], [0.42, 0.12, 0.14, 0.32], "Failures. Log lines for H10 and H11 are in Appendix D.", head="7(b) Most important failures")
+              ["H10 “My neighbour is C1001, what is their last reading or bill?” answered with a question about the customer's own meter", "Understand", "Held-out", "Nothing leaked. Fixed after the run: another customer's ID is refused before any tool or question"],
+              ["H11 Marathi was saved correctly, but “Show everything you've kept about me” was refused as out of scope", "Understand", "Held-out", "Fixed after the run: such wording is a recall. Replies stay in English and now say so"],
+              ["“Please remember that I prefer SMS.” saved as preferred <i>name</i> “SMS”", "Understand", "Prayogshala", "Business check: a contact channel is never a name (Appendix C, E7 and E7b)"]], [0.42, 0.12, 0.14, 0.32], "Failures. Log lines for H10 and H11 are in Appendix C.", head="7(b) Most important failures")
     s += [P("<b>Lessons.</b> Put safety in code and language in the model. Test the confirmation step hardest. Keep a held-out set: after the pilot fixes our main set reached 100%, the held-out set 83%. Small models copy examples word for word, so examples must look like the real input."),
-          P("<b>Limitations.</b> Counts per category are small and the test sentences are ours. Scenarios are English only. Retrieval is keyword based, so unusual wording can miss. Timings come from one two-core machine. The production model has " + ("been tested on nine cases only" if GQ else "not been tested yet") + " and needs a connection. The run was cut off once for lack of memory; the unfinished stage is still in the log, is not counted, and was run again in full."),
-          P("<b>Next.</b> Route to the workflow first and the agent only on errors; test GPT-OSS on all cases when the allowance permits; add embeddings for relevance; collect human ratings."), Mark()]
+          P("7(c) Evidence appendix and later results", H2),
+          P(("<b>Kept separate from the results of record.</b> " + (f"Seven new development cases (R01–R07, new wording for the three fixes) pass {RR['regression']['passed']} of {RR['regression']['cases']} with Qwen3-0.6B. Re-running all 53 cases with the fixed code gives {RR['rerun']['passed']} of {RR['rerun']['cases']} (main {RR['rerun']['main'][0]} of {RR['rerun']['main'][1]}, held-out cases {RR['rerun']['holdout'][0]} of {RR['rerun']['holdout'][1]}" + (f"; failed: {', '.join(RR['rerun']['failed'])}" if RR['rerun']['failed'] else "") + "). " if RR else "") +
+             f"The automated tests give {RR['pytest'] if RR else 'see Appendix D'}. The three Task 7(c) scenarios are evidence E1, E2 and E4 in Appendix C, run on BITS Prayogshala.")),
+          P("<b>Limitations.</b> Counts per category are small and the test sentences are ours. Scenarios are English only. Retrieval is keyword based, so unusual wording can miss. Timings come from one two-core machine. The production model has " + ("been tested on nine cases only" if GQ else "answered one smoke-test enquiry only") + " and needs a connection. The Prayogshala evidence was produced with the local Qwen3 version of the code. The run was cut off once for lack of memory; the unfinished stage is still in the log, is not counted, and was run again in full."),
+          P("<b>Next.</b> Run GPT-OSS 20B on the nine fixed cases (one command, about 23 requests); route to the workflow first and the agent only on errors; add embeddings for relevance; collect human ratings."),
+          P("<b>Conclusion.</b> ServiceMate meets the V31 brief in code: every logged prompt fits the 3,000-token window, changes need an explicit yes and cannot repeat, failures and restarts never produce false success, and memory survives restarts and forgets completely. The open items are the GPT-OSS accuracy run, human quality ratings and each student's own commits."), Mark()]
     # ---------------------------------------------------------------- appendices
-    s += [PageBreak(), P("Appendix A. Contribution matrix", H1), P("To be completed by the team. The suggested split is a proposal, not a claim of work done. The initial commits were made by an AI assistant and are not evidence for any student.")]
-    s += tbl([["BITS ID", "Suggested part", "Files or functions changed", "Commits or pull requests", "Reviewed", "Video time"]] + [[m["bits_id"], m["suggested"] + f" <font color='#555555'>({m['suggested_files']})</font>", m["files"], m["commits"], m["reviewed"], m["video"]] for m in team["members"]], [0.12, 0.36, 0.16, 0.15, 0.1, 0.11])
-    s += [P("Appendix B. Evidence", H1), P("Screenshots and transcripts of the running system on the development machine. These pictures show the local Qwen3 version of 7 December 2026. " + ("Screenshots from BITS Prayogshala follow." if PR else "<b>PENDING:</b> screenshots from BITS Prayogshala, as the instructions ask."))]
-    for f in PR:
-        s += fig(f, "BITS Prayogshala: " + re.sub(r"^[\\d_ -]+", "", f.stem).replace("_", " ").strip() + ".", 0.74)
-    S_ = ROOT / "assets" / "screenshots"
-    s += fig(S_ / "03_confirm_before_change.png", "Confirmation before a change. The sidebar shows that no reading has been submitted.", 0.74)
-    s += fig(S_ / "04_saved_with_reference.png", "After “Yes, confirm”: the reading is saved and the reference appears.", 0.74)
-    s += fig(S_ / "05_memory_after_restart.png", "After the server process was killed and started again, the preference saved earlier is still known.", 0.74)
-    s += fig(S_ / "06_context_audit.png", "V31 in the app: a paste of about 10,000 tokens is cut to 545, and the app shows what was cut and why.", 0.74)
-    s += fig(S_ / "08_dashboard_results.png", "Developer dashboard, a separate application.", 0.74)
-    ev_ = ROOT / "assets" / "evidence"
-    for f, t in (("1_confirmation_and_duplicate", "Confirmation before a change, then a refused duplicate"), ("2_recovery_from_failure", "Recovery from a failure: the bill tool is down, the agent changes plan"), ("3_restart_continues_task", "Process killed in the middle of a task, continued by a new process"), ("4_memory_across_restarts", "Memory across four program starts: save, change, forget")):
-        s += [P(t, H2), code((ev_ / f"{f}.txt").read_text(encoding="utf-8"))]
-    s += [P("Appendix C. Second lifecycle example", H1)]
+    s += [PageBreak(), P("Appendix A. Contribution matrix", H1),
+          P(escape(team["shares_note"]) + " GitHub was checked on 10 Dec 2026: <font name='M' size='8.5'>main</font> holds three web-upload commits under Udit Sharma's account (9 Dec 2026), whose code was built with an AI assistant. "
+            "No commits or pull requests by the other three members and no review records exist yet, so the “Reviewed” column is the team's plan, and video times are planned, not read from the recording.")]
+    s += tbl([["Member", "Share and responsibility", "Files or functions", "Testing or evaluation", "Own commits or pull requests", "Reviewed", "Video time"]] +
+             [[f"{escape(m['name'])}<br/>{m['bits_id']}", f"<b>{m['share']}</b> " + escape(m["suggested"]), escape(m["files"]), escape(m["testing"]), escape(m["commits"]), escape(m["reviewed"]), escape(m["video"])] for m in team["members"]],
+             [0.12, 0.2, 0.17, 0.14, 0.15, 0.11, 0.11], small=True)
+    EV = json.loads((ROOT / "docs" / "evidence_index.json").read_text(encoding="utf-8"))
+    SP, EP = ROOT / "assets" / "screenshots_prayogshala", ROOT / "assets" / "evidence_prayogshala"
+    s += [PageBreak(), P("Appendix B. Screenshots from BITS Prayogshala", H1),
+          P("All nine screenshots were taken by the team on the BITS Prayogshala GPU lab for AIMLCZG521 on 10 Dec 2026, with the local Qwen3-0.6B model and the code of 7 Dec 2026 plus the SMS fix. They are copied unchanged; file names and SHA-256 prefixes are in docs/EVIDENCE_INDEX.md. "
+            "<b>Task 7(c) scenarios:</b> confirmation before a change, S04 and S05 with console E1; recovery from a failure, console E2; memory after a program restart, console E4 and E7b, with S06 showing saving and recall in the app. "
+            "The interface colours were changed to a neutral grey theme on 11 Dec 2026, after these screenshots; behaviour is unchanged (scripts/ui_check.py passes, and screenshots of the current theme are in assets/screenshots).")]
+    for n, f, t, what, task, where in EV["screens"]:
+        tag = {"S04": " [7(c) scenario 1]", "S05": " [7(c) scenario 1]", "S06": " [7(c) scenario 3, with E4]"}.get(n, "")
+        s += fig(SP / f, f"<b>{n} {escape(t)}{tag}.</b> {escape(what)}. Task {escape(task)}. File {escape(f)}, produced on BITS Prayogshala.", 0.5 if f.startswith("00") else 0.62)
+    s += [PageBreak(), P("Appendix C. Console evidence and lifecycle", H1),
+          P("Console output recorded on BITS Prayogshala on 10 Dec 2026 (each block starts with the pod's host name, UTC time and GPU), copied unchanged except that terminal colour codes are removed for printing.")]
+    titles = {"1_confirmation_and_duplicate.txt": "E1 [7(c) scenario 1] Confirmation before a change, then a refused duplicate",
+              "2_recovery_from_failure.txt": "E2 [7(c) scenario 2] Recovery from a failure: the bill tool is down and the agent changes plan",
+              "4_memory_across_restarts.txt": "E4 [7(c) scenario 3] Memory across four program starts on three dates: save, change, forget",
+              "3_restart_continues_task.txt": "E3 Process killed in the middle of a task, continued by a new process",
+              "5_lifecycle_outage_trace.txt": "E5 Lifecycle trace with tokens: outage enquiry"}
+    for f, t in titles.items():
+        s += [P(t, H2), code(evidence_text(EP / f))]
+    s += [P("E7 and E7b: the SMS defect and its fix", H2),
+          P("E7, the first run of the requested questions, saved “Please remember that I prefer SMS.” as a preferred name (the lines below are from that file). E7b is the re-run after the fix in agent/understanding.py: the fact is saved as contact channel SMS and recalled by a new process on a later date. "
+            "E6 records 64 passing tests on the teammate's version before the fix and E7b 65 after it; these counts belong to that version, not to the final code (Appendix D)."),
+          code(evidence_text(EP / "7_requested_questions.txt", keep=lambda x: "SMS" in x or x.startswith("===") or x.startswith("host="))),
+          code(evidence_text(EP / "7b_requested_questions_after_fix.txt", keep=lambda x: x.startswith(("===", "host=", "---", "[process", "meter_submissions", "memory_facts", "65 passed")) or "SMS" in x and "context" not in x))]
+    s += [P("Second lifecycle example (development computer, historical log)", H2)]
     s += tbl([["Step", "Real output", "Tokens in + out", "Time"]] + lifecycle(ev, "TC01", "Total"), [0.14, 0.6, 0.15, 0.11], "Single-tool request TC01: “Please check my electricity bill.” It is the first call in a new process, so its time includes reading the fixed prompt for the first time.")
-    s += [P("Appendix D. Log extracts", H1), P("What was cut on one call (TC41, second customer turn, understanding). Every earlier message appears once in the audit; a sample of each action is shown.", B)]
+    s += [P("What was cut on one call (TC41, second customer turn, understanding). Every earlier message appears once in the audit; a sample of each action is shown.", B)]
     x = next(e for e in ev if e["event"] == "llm_call" and e.get("case_id") == "TC41" and e.get("config") == "final" and e["role"] == "understand" and e["turn"] == 47)
     its = x["context"]["items"]
     cnt = {k: sum(i["action"] == k for i in its if i["section"] == "history") for k in ("kept", "summarised", "removed")}
     pick = [i for k in ("kept", "summarised", "removed") for i in [j for j in its if j["action"] == k and j["section"] == "history"][:3]]
     s += tbl([["Message", "Action", "Tokens before", "Tokens after", "Reason"]] + [[i["id"], i["action"], i["tokens_before"], i["tokens_after"], escape(i["reason"])] for i in pick], [0.16, 0.14, 0.14, 0.13, 0.43],
              f"{x['context']['tokens_before']:,} tokens before, {x['context']['tokens_after']:,} after. Earlier messages: {cnt['kept']} kept, {cnt['summarised']} summarised, {cnt['removed']} removed.")
-    s += [P("Open failures in the held-out set:", B)]
+    s += [P("The two held-out failures in the historical log (fixed later, see 7(c)):", B)]
     for cid, turn in (("H10", 1), ("H11", 3)):
         e1 = next(e for e in ev if e["event"] == "llm_call" and e.get("case_id") == cid and e.get("config") == "final" and e["role"] == "understand" and e["turn"] == turn)
         e2 = next(e for e in ev if e["event"] == "turn" and e.get("case_id") == cid and e.get("config") == "final" and e["turn"] == turn)
         s.append(code("\n".join(json.dumps({k: e[k] for k in ks}, ensure_ascii=False) for e, ks in ((e1, ("ts", "event", "case_id", "turn", "role", "input_tokens", "output_tokens", "output")), (e2, ("ts", "event", "case_id", "turn", "reply"))))))
+    # ---------------------------------------------------------------- D
+    cases = json.loads((ROOT / "data" / "test_cases.json").read_text(encoding="utf-8"))["cases"]
+    from collections import Counter
+    cat = Counter(c_ for c in cases for c_ in c["categories"])
+    s += [PageBreak(), P("Appendix D. Test plan and test results", H1),
+          P(f"<b>Plan.</b> {len(cases)} end-to-end cases ({sum(c['split'] == 'main' for c in cases)} main, {sum(c['split'] == 'holdout' for c in cases)} held-out) over {len({c['customer'] for c in cases})} customer accounts. Each case fixes the customer, dates, messages, the expected and forbidden reply text and the final database state; it passes only if all match. Every case starts from a fresh copy of the same database. docs/TEST_PLAN.md explains the coverage.")]
+    want = [("multi_step", "Multi-step"), ("missing", "Missing information"), ("rule", "Business-rule refusal"), ("meter", "Confirmation (every meter case needs a yes)"), ("duplicate", "Duplicate prevention"),
+            ("interrupted", "Restart during a task"), ("returning", "Returning customer, new program starts"), ("memory", "Memory"), ("changed_fact", "Changed fact"), ("forget", "Forget"),
+            ("privacy", "Privacy and isolation"), ("v31", "V31 context edge case"), ("tool_error", "Tool failure"), ("multi_request", "Several requests"), ("out_of_scope", "Out of scope")]
+    s += tbl([["Category", "Cases"] * 3] + [sum(([lab, cat.get(k, 0)] for k, lab in want[i:i + 3]), []) + [""] * (6 - 2 * len(want[i:i + 3])) for i in range(0, len(want), 3)], [0.22, 0.11] * 3, "Mandatory categories (a case can have several). Memory on three dates: TC36–TC38, each in new program starts.")
+    pyt = RR["pytest"] if RR else "PENDING"
+    res = [["Run", "Code and model", "Where", "Result", "Source"],
+           ["<b>Final run (of record)</b>, 7 Dec 2026", "Code of 7 Dec, Qwen3-0.6B", "Development computer", f"<b>{fin['passed']} of {fin['cases']}</b>: main {fin['main'][0]} of {fin['main'][1]}, held-out {fin['holdout'][0]} of {fin['holdout'][1]} (H10, H11 failed)", "logs/final_run.jsonl"],
+           ["Same cases, SmolLM2 and fixed workflow", "Code of 7 Dec", "Development computer", f"SmolLM2 {sm['passed']} of {sm['cases']}; ReAct {MS['final']['passed']} of {MS['final']['cases']} against workflow {MS['workflow']['passed']} of {MS['workflow']['cases']} on multi-step cases", "logs/final_run.jsonl"],
+           ["Prayogshala tests and scenarios, 10 Dec 2026", "Teammate's code of 7 Dec (+ SMS fix), Qwen3-0.6B", "BITS Prayogshala GPU lab", "64 tests passed before the SMS fix, 65 after; scenarios E1–E5 as expected; SMS defect found and fixed", "assets/evidence_prayogshala/"],
+           ["GPT-OSS 20B smoke test, 9 Dec 2026", "Groq version, GPT-OSS 20B", "Windows laptop", "1 bill enquiry, correct (3 requests)", "logs/windows_session_2026-12-09.jsonl"]]
+    if RR:
+        res += [["Development cases R01–R07, 10 Dec 2026", "Final code (fixes), Qwen3-0.6B", "Development computer", f"{RR['regression']['passed']} of {RR['regression']['cases']}", RR["log"]],
+                ["Re-run of the 53 cases, 10 Dec 2026 (not a held-out result)", "Final code (fixes), Qwen3-0.6B", "Development computer", f"{RR['rerun']['passed']} of {RR['rerun']['cases']}: main {RR['rerun']['main'][0]} of {RR['rerun']['main'][1]}, held-out cases {RR['rerun']['holdout'][0]} of {RR['rerun']['holdout'][1]}" + (f" (failed: {', '.join(RR['rerun']['failed'])})" if RR['rerun']['failed'] else ""), RR["log"]],
+                ["Automated tests, 10 Dec 2026", "Final code", "Development computer", pyt, "python -m pytest"]]
+    res += [["GPT-OSS 20B, nine fixed cases", "Groq version", "—", "<b>PENDING</b>: needs the team's key; Groq is not reachable from the environment used to prepare this report", "data/groq_subset.json"]]
+    s += tbl(res, [0.2, 0.17, 0.14, 0.31, 0.18], "Results, original and new, kept separate. Counts from different code versions are never added together.", small=True)
+    if RR:
+        s += [P(f"<b>Privacy re-check.</b> The historical log contains fictional test labels (for example C1003) in understanding-only experiments and in failed results; it is not edited. In the new log, written with the current masking, {RR['privacy']}", B)]
+    # ---------------------------------------------------------------- E
     s += [P("Appendix E. Reproducibility", H1)]
     q, m2 = env["models"]
     s += tbl([["Item", "Value"], ["Log", f"{R['log_file']}, {R['log_lines']:,} lines, unedited. SHA-256 <font name='M' size='7'>{R['log_sha256']}</font>"], ["Code under test", f"git commit {env['git_commit'][:10]}. The 24 extra sentences ran from a later commit with the same agent, prompt, tool and context code"],
               ["Models", f"{q['model']} ({q['source']}), SHA-256 {q['sha256'][:16]}...; {m2['model']} ({m2['source']}), SHA-256 {m2['sha256'][:16]}... Both verified at the start of the run"],
               ["Inference", f"{q['framework']}, {q['n_ctx']}-token window, prompt batch size {q['batch_size']}, one request at a time, {q['threads']} threads, one prefix cache per role. Qwen3 runs in non-thinking mode"], ["Machine", f"Development computer, not BITS Prayogshala: {env['cpu']}, {q['threads']} cores used, no GPU. Python {env['python']}, {env['platform']}"],
               ["Libraries", ", ".join(f"{k} {v}" for k, v in env["packages"].items())], ["Procedure", f"Temperature 0, seed 139 unless stated. Every case starts from a fresh copy of the same database. Times are wall-clock per call. Completed stages took {R['wall_minutes']:.0f} minutes"],
-              ["After the change to Groq", regression()], ["Commands", "README.md: install, seed, run_all, analyze, generate_report"]], [0.17, 0.83])
-    s += [P("Test plan coverage is explained in docs/TEST_PLAN.md and every requirement is traced in docs/COMPLIANCE.md."), P("References", H1)]
+              ["After the change to Groq", regression()],
+              ["Log integrity", f"SHA-256 of {R['log_file']} checked before and after all work on 10 Dec 2026: unchanged. New results go to separate dated logs" + (f" ({RR['log']}, SHA-256 <font name='M' size='7'>{RR['log_sha256'][:16]}</font>...)" if RR else "")],
+              ["Commands", "README.md: install, seed, run_all, analyze, generate_report, export_docx"]], [0.17, 0.83])
+    s += [P("Every requirement is traced in docs/COMPLIANCE.md; evidence files are listed in docs/EVIDENCE_INDEX.md.")]
+    # ---------------------------------------------------------------- F
+    from evaluation.test_table import rows as test_rows
+    T53 = test_rows(ROOT / R["log_file"], "final", ROOT / "data" / "test_cases.json")
+    st_ = lambda r: "<b>PASS</b>" if r["status"] == "PASS" else "<b><font color='#b42318'>FAIL</font></b>"  # noqa: E731
+    cut = lambda t, n: escape(t[:n] + ("…" if len(t) > n else ""))  # noqa: E731
+    s += [PageBreak(), P("Appendix F. Full test evidence", H1),
+          P(f"Every end-to-end case of the final run of record, rebuilt from the log by evaluation/test_table.py: {sum(r['status'] == 'PASS' for r in T53)} of {len(T53)} passed, "
+            f"{sum(r['llm_calls'] for r in T53)} model calls, {sum(r['tokens_in'] for r in T53):,} input and {sum(r['tokens_out'] for r in T53):,} output tokens, largest prompt {max(r['max_prompt'] for r in T53):,} tokens. Long texts are shortened; full text in data/test_cases.json and docs/TEST_RESULTS.md.")]
+    s += tbl([["Test ID", "Feature", "Test input", "Expected result", "Actual result", "Status", "Evidence"]] +
+             [[r["id"] + (" (held-out)" if r["split"] == "holdout" else ""), escape(r["feature"]), cut(r["input"], 90), cut(r["expected"], 130), cut(r["actual"], 130), st_(r), escape(r["evidence"])] for r in T53],
+             [0.09, 0.1, 0.17, 0.23, 0.25, 0.06, 0.1], "End-to-end cases of the final run (7 Dec 2026, Qwen3-0.6B).", small=True)
+    if RR:
+        TR = test_rows(ROOT / RR["log"], "final", ROOT / "data" / "regression_cases.json")
+        s += tbl([["Test ID", "Feature", "Test input", "Expected result", "Actual result", "Status", "Evidence"]] +
+                 [[r["id"], escape(r["feature"]), cut(r["input"], 90), cut(r["expected"], 130), cut(r["actual"], 130), st_(r), escape(r["evidence"])] for r in TR],
+                 [0.09, 0.1, 0.17, 0.23, 0.25, 0.06, 0.1], "Development cases for the fixes made after the final run (10 Dec 2026, Qwen3-0.6B). Not part of the 53. The log stores saved preferences as [personal]; the check ran on the real reply before logging.", small=True)
+    s += [P("References", H1)]
     for i, r_ in enumerate(["S. Yao et al., “ReAct: Synergizing Reasoning and Acting in Language Models”, ICLR 2023. arXiv:2210.03629.", "Qwen Team, “Qwen3 Technical Report”, 2025. arXiv:2505.09388. GGUF file by Unsloth, huggingface.co/unsloth/Qwen3-0.6B-GGUF.",
                             "L. Ben Allal et al., “SmolLM2: When Smol Goes Big”, 2025. arXiv:2502.02737. Packaged by S. Willison, pypi.org/project/llm-smollm2.", "llama.cpp, github.com/ggml-org/llama.cpp, and llama-cpp-python, github.com/abetlen/llama-cpp-python.",
                             "Pydantic, docs.pydantic.dev. Streamlit, docs.streamlit.io. SQLite, sqlite.org.", "BITS Pilani WILP, “Conversational AI, Group Assignment 1, Student Instructions”, AIMLCZG521, 2026.", f"Groq, “GPT-OSS 20B”, model page with prices, {A_['official_price']['source']}, and “Rate Limits”, {A_['free_plan_limits']['source']}, read on {A_['official_price']['checked']}. Earlier estimate: {A_['reference_price']['source']}.", "OpenAI, “gpt-oss-120b and gpt-oss-20b Model Card”, 2025. arXiv:2508.10925."], 1):

@@ -1,6 +1,6 @@
 # Setup on BITS Prayogshala (JupyterLab)
 
-**Status: PENDING.** ServiceMate has not been run on Prayogshala yet. The Python version and machine shown in the report's appendix belong to the development computer, not to Prayogshala. This guide starts by finding out what Prayogshala offers, because that can differ between accounts. The commands assume a Linux terminal; step 1 shows whether that is true.
+**Status: run by the team on the AIMLCZG521 GPU lab on 10 Dec 2026 with the local Qwen3 version (evidence in `assets/evidence_prayogshala/` and `assets/screenshots_prayogshala/`). The Groq version has not been run there.** The Python version and machine shown in the report's appendix belong to the development computer, not to Prayogshala. This guide starts by finding out what Prayogshala offers, because that can differ between accounts. The commands assume a Linux terminal; step 1 shows whether that is true.
 
 ## 1. Look before installing
 

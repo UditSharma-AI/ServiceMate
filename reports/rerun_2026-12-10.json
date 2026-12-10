@@ -1,0 +1,39 @@
+{
+ "log": "logs/rerun_local_2026-12-10.jsonl",
+ "log_sha256": "790597fdfda11638bbddc38f0cc463b9077a3f8db0a6acf89df61f59531403d2",
+ "privacy_log": "logs/privacy_recheck_2026-12-10.jsonl",
+ "privacy_log_sha256": "4f6e3df3d9b08cc74aed3e05e072a0527eb6c0958c15dbe67ab850e4bf080e55",
+ "final_run_sha256": "c16cacddef566eede07c913484ed4ba31093146340a476460b951a02958b4563",
+ "aborted_stages": 1,
+ "regression": {
+  "cases": 7,
+  "passed": 7,
+  "failed": []
+ },
+ "rerun": {
+  "cases": 53,
+  "passed": 53,
+  "failed": [],
+  "main": [
+   41,
+   41
+  ],
+  "holdout": [
+   12,
+   12
+  ]
+ },
+ "calls": 175,
+ "largest_prompt": 1367,
+ "within_budget": 175,
+ "pytest": "106 passed (105 passed and 1 skipped where the local model file is absent)",
+ "privacy_counts": {
+  "historical_understanding_experiments": {
+   "llm_call": 1,
+   "nlu_result": 3
+  },
+  "new_understanding_experiments": {},
+  "new_agent_and_e2e_entries": {}
+ },
+ "privacy": "the understanding experiment (v2 few-shot, 66 sentences, logs/privacy_recheck_2026-12-10.jsonl) has 0 entries with a customer ID or name, against 4 in the same experiment of the historical log; all 975 entries of logs/rerun_local_2026-12-10.jsonl have 0. Clean."
+}

@@ -33,8 +33,8 @@ CONFIGS = {  # name: (provider, overrides)
 }
 
 
-def load_cases() -> list[dict]:
-    return json.loads(CASES.read_text(encoding="utf-8"))["cases"]
+def load_cases(path: Path = CASES) -> list[dict]:
+    return json.loads(Path(path).read_text(encoding="utf-8"))["cases"]
 
 
 def long_paste() -> str:
@@ -183,14 +183,15 @@ def run_case(provider, config: str, case: dict, log: str, run_id: str, base_db: 
             "greeting_ok": greet, "end_state": end, "crashes": crashed, "turns": turns, "wall_s": round(time.perf_counter() - t0, 2)}
 
 
-def run_e2e(config: str, log: str, run_id: str, only: set[str] | None = None, verbose: bool = True, skip: set[str] | None = None) -> list[dict]:
+def run_e2e(config: str, log: str, run_id: str, only: set[str] | None = None, verbose: bool = True, skip: set[str] | None = None,
+            cases_path: Path = CASES) -> list[dict]:
     provider = get_provider(CONFIGS[config][0])
     out = []
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
         base = Path(td) / "base.db"
         seed(base, date(2026, 11, 20))
         lg = RunLogger(log, run_id=run_id)
-        for case in load_cases():
+        for case in load_cases(cases_path):
             if (only and case["id"] not in only) or (skip and case["id"] in skip):
                 continue
             lg.write("case_start", config=config, case_id=case["id"])
