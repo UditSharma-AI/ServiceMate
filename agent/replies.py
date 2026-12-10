@@ -107,7 +107,10 @@ def committed(tool: str, data: dict) -> str:
         return (f"Done. Your reading {data['reading']} for {data['cycle']} is saved. Usage: {data['units']} units. "
                 f"Your reference is {data['reference']}.")
     if tool == "update_customer_memory":
-        return f"Done. I've {'updated' if data['replaced'] else 'saved'} your {data['label'].lower()}: {data['value']}."
+        done = f"Done. I've {'updated' if data['replaced'] else 'saved'} your {data['label'].lower()}: {data['value']}."
+        if data["label"].lower() == "language" and str(data["value"]).strip().lower() != "english":
+            done += " For now I can only reply in English."    # held-out H11: never imply a language we do not support
+        return done
     n = data["facts_removed"] + data["events_removed"]
     return f"Done. I've removed {n} saved item{'s' if n != 1 else ''}, and it won't come back."
 

@@ -239,8 +239,15 @@ class GroqProvider:
             except openai.BadRequestError as e:
                 text = f"{e} {e.body}".lower()
                 if schema and ("json_validate_failed" in text or "does not match the expected schema" in text or "failed to generate json" in text):
-                    self.tracker.settle(n, "BAD_OUTPUT", latency_s=round(time.perf_counter() - t0, 3), error="schema")
-                    raise LLMOutputError("The output did not match the JSON schema.") from e
+                    gen_text = _failed_generation(e)
+                    if gen_text.lstrip().startswith("{"):
+                        # Groq returns the rejected output with the error. Our own Pydantic and business checks decide whether it
+                        # is usable, which saves a second request (seen on Windows, 9 Dec 2026: the first understanding call failed here).
+                        self.tracker.settle(n, "SCHEMA_REJECTED", latency_s=round(time.perf_counter() - t0, 3), error="schema; rejected output passed to our checks")
+                        return LLMResponse(gen_text, ctx.tokens_after, self.counter.count(gen_text), time.perf_counter() - t0, "failed_generation", "estimate")
+                    why = "its reasoning used the whole 400-token reserve" if "max completion tokens" in gen_text.lower() else "the output did not match the JSON schema"
+                    self.tracker.settle(n, "BAD_OUTPUT", latency_s=round(time.perf_counter() - t0, 3), error=f"schema: {gen_text[:80] or 'no output returned'}")
+                    raise LLMOutputError(f"No usable answer: {why}.") from e
                 status, cause, message = "BAD_REQUEST", e, f"Groq rejected the request: {_brief(e)}"
             except openai.APITimeoutError as e:         # may have been processed, so it is not repeated either
                 status, cause, message = "TIMEOUT", e, "Groq did not answer in time. Please try again."
@@ -277,6 +284,15 @@ class GroqProvider:
             reject("EMPTY", LLMOutputError("The model returned no text."))
         self.tracker.settle(n, "OK", **usage)
         return out
+
+
+def _failed_generation(e) -> str:
+    """The output Groq rejected, if the error carries it ('failed_generation'; often empty)."""
+    body = getattr(e, "body", None)
+    if isinstance(body, dict) and "error" in body and isinstance(body["error"], dict):
+        body = body["error"]
+    v = body.get("failed_generation") if isinstance(body, dict) else None
+    return v if isinstance(v, str) else ""
 
 
 def _detail(usage, group: str, name: str) -> int:

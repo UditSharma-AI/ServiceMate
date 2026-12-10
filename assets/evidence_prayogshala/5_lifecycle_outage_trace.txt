@@ -1,0 +1,19 @@
+
+=================== 5. Lifecycle trace: outage enquiry (understand, plan, act, observe, respond) ===================
+host=1ea84475502c | 2026-12-10 13:12:57 UTC | NVIDIA RTX PRO 4500 Blackwell
+$ python scripts/chat.py --customer C1001 --pin 1001 --date 2026-11-20 --trace "Is there an outage in my area?"
+[process 5612 | session S-b3efe64d5a | 2026-11-20 | Qwen3-0.6B-Q4_K_M]
+ServiceMate: Hello, Asha. I'm ServiceMate. How can I help?
+Customer: Is there an outage in my area?
+  understand: model [('outage_enquiry', {'area': 'Lakeview'}, [])]
+  step 1 [model] think: no area given, so look up the registered area
+    act: get_customer_details {}
+    observe: OK customer_id=C1001; name=Asha Verma; area=Lakeview; meter_no=MTR-70037; tariff=Domestic; status=ACTIVE
+  step 2 [model] think: area is known, check it
+    act: check_outage_status {'area': 'Lakeview'}
+    observe: OK area=Lakeview; outages=[outage_id=O-501, kind=UNPLANNED, status=ACTIVE, cause=Transformer fault, started_at=2026-11-20 09:10, estimated_restoration=2026-11-20 18:30]
+  context understand: 851 -> 851 tokens (+400 reply <= 3000) cut: nothing
+  context act_1: 918 -> 918 tokens (+400 reply <= 3000) cut: nothing
+  context act_2: 966 -> 966 tokens (+400 reply <= 3000) cut: nothing
+  3 model calls, 2735 in / 63 out, 51.0s, reply: template 
+ServiceMate: There is an outage in Lakeview since 20 Nov 2026, 09:10 (transformer fault). The recorded restoration estimate is 20 Nov 2026, 18:30.

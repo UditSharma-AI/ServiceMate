@@ -1,0 +1,15 @@
+
+=================== 3. Process killed in the middle of a task, continued by a new process ===================
+host=1ea84475502c | 2026-12-10 13:08:03 UTC | NVIDIA RTX PRO 4500 Blackwell
+$ python scripts/chat.py --customer C1002 --pin 1002 --date 2026-11-20 --crash-at after_step_1 "Submit meter reading 8577"
+[process 3952 | session S-2ef735bb57 | 2026-11-20 | Qwen3-0.6B-Q4_K_M]
+ServiceMate: Hello, Rohan. I'm ServiceMate. How can I help?
+Customer: Submit meter reading 8577
+[process exit code 137]
+
+$ python scripts/chat.py --customer C1002 --pin 1002 --date 2026-11-20 --resume "yes"
+[process 4220 | session S-2ef735bb57 resumed | 2026-11-20 | Qwen3-0.6B-Q4_K_M]
+[finished the request that was interrupted]
+ServiceMate: Please confirm: shall I submit meter reading 8577 for 2026-11 (previous 8450, usage 127 units)? Reply yes or no. Nothing has been changed yet.
+Customer: yes
+ServiceMate: Done. Your reading 8577 for 2026-11 is saved. Usage: 127 units. Your reference is MR-202611-2F2265.

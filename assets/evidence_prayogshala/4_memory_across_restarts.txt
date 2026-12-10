@@ -1,0 +1,43 @@
+
+=================== 4. Memory across four program starts: save, change, forget ===================
+host=1ea84475502c | 2026-12-10 13:09:01 UTC | NVIDIA RTX PRO 4500 Blackwell
+--- new program start, session date 2026-11-20
+[process 4491 | session S-85ca5bb31d | 2026-11-20 | Qwen3-0.6B-Q4_K_M]
+ServiceMate: Hello, Asha. I'm ServiceMate. How can I help?
+Customer: Please remember that I prefer SMS
+ServiceMate: Please confirm: shall I remember your contact channel: SMS? Reply yes or no. Nothing has been changed yet.
+Customer: yes
+ServiceMate: Done. I've saved your contact channel: SMS.
+Customer: Call me Ashu
+ServiceMate: Please confirm: shall I remember your preferred name: Ashu? Reply yes or no. Nothing has been changed yet.
+Customer: yes
+ServiceMate: Done. I've saved your preferred name: Ashu.
+
+--- new program start, session date 2026-11-27
+[process 4775 | session S-bf94a47555 | 2026-11-27 | Qwen3-0.6B-Q4_K_M]
+ServiceMate: Welcome back, Ashu. I'm ServiceMate. Last time (20 Nov 2026): Submitted meter reading 15240, reference MR-202611-C98A70. How can I help?
+Customer: What do you remember about me?
+ServiceMate: I remember: contact channel: SMS; preferred name: Ashu. Past requests: 20 Nov 2026: Meter reading not accepted (duplicate); 20 Nov 2026: Submitted meter reading 15240, reference MR-202611-C98A70.
+Customer: I prefer email now, please remember that
+ServiceMate: Please confirm: shall I remember your contact channel: email? Reply yes or no. Nothing has been changed yet.
+Customer: yes
+ServiceMate: Done. I've updated your contact channel: email.
+
+--- new program start, session date 2026-12-04
+[process 5057 | session S-3f25944872 | 2026-12-04 | Qwen3-0.6B-Q4_K_M]
+ServiceMate: Welcome back, Ashu. I'm ServiceMate. Last time (20 Nov 2026): Submitted meter reading 15240, reference MR-202611-C98A70. How can I help?
+Customer: What do you remember about me?
+ServiceMate: I remember: contact channel: email; preferred name: Ashu. Past requests: 20 Nov 2026: Meter reading not accepted (duplicate); 20 Nov 2026: Submitted meter reading 15240, reference MR-202611-C98A70.
+Customer: Please forget my preferred name
+ServiceMate: Please confirm: shall I forget your preferred name? Reply yes or no. Nothing has been changed yet.
+Customer: yes
+ServiceMate: Done. I've removed 1 saved item, and it won't come back.
+
+--- new program start, session date 2026-12-05
+[process 5336 | session S-add2ec72f2 | 2026-12-05 | Qwen3-0.6B-Q4_K_M]
+ServiceMate: Welcome back, Asha. I'm ServiceMate. Last time (20 Nov 2026): Submitted meter reading 15240, reference MR-202611-C98A70. How can I help?
+Customer: What do you remember about me?
+ServiceMate: I remember: contact channel: email. Past requests: 20 Nov 2026: Meter reading not accepted (duplicate); 20 Nov 2026: Submitted meter reading 15240, reference MR-202611-C98A70.
+
+--- search of the whole database file after the forget request
+'Ashu' in SQL dump: False | in raw file bytes: False

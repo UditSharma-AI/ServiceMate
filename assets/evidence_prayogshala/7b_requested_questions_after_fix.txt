@@ -1,0 +1,80 @@
+=================== 7b. Requested questions re-run after the fix in agent/understanding.py (contact channel is not a name) ===================
+host=1ea84475502c | 2026-12-10 13:38:25 UTC | NVIDIA RTX PRO 4500 Blackwell
+--- program start 1, session date 2026-11-20
+[process 10173 | session S-092e9fb3f2 | 2026-11-20 | Qwen3-0.6B-Q4_K_M]
+ServiceMate: Hello, Asha. I'm ServiceMate. How can I help?
+Customer: Please check my electricity bill
+  understand: model [('bill_enquiry', {}, [])]
+  step 1 [model] think: look up the bill
+    act: check_electricity_bill {}
+    observe: OK bill_id=B1001-202610; period=2026-10-01 to 2026-10-31; units=245; amount=1842.50; due_date=2026-11-25; status=UNPAID
+  context understand: 839 -> 839 tokens (+400 reply <= 3000) cut: nothing
+  context act_1: 918 -> 918 tokens (+400 reply <= 3000) cut: nothing
+  2 model calls, 1757 in / 42 out, 36.7s, reply: template 
+ServiceMate: Your bill for 01 Oct 2026 to 31 Oct 2026 is ₹1,842.50 for 245 units. It is unpaid and due on 25 Nov 2026.
+Customer: Is there an outage in my area?
+  understand: model [('outage_enquiry', {'area': 'Lakeview'}, [])]
+  step 1 [model] think: look up the registered area
+    act: get_customer_details {}
+    observe: OK customer_id=C1001; name=Asha Verma; area=Lakeview; meter_no=MTR-70037; tariff=Domestic; status=ACTIVE
+  step 2 [model] think: area is known, check it
+    act: check_outage_status {'area': 'Lakeview'}
+    observe: OK area=Lakeview; outages=[outage_id=O-501, kind=UNPLANNED, status=ACTIVE, cause=Transformer fault, started_at=2026-11-20 09:10, estimated_restoration=2026-11-20 18:30]
+  context understand: 912 -> 912 tokens (+400 reply <= 3000) cut: nothing
+  context act_1: 918 -> 918 tokens (+400 reply <= 3000) cut: nothing
+  context act_2: 966 -> 966 tokens (+400 reply <= 3000) cut: nothing
+  3 model calls, 2796 in / 55 out, 35.7s, reply: template 
+ServiceMate: There is an outage in Lakeview since 20 Nov 2026, 09:10 (transformer fault). The recorded restoration estimate is 20 Nov 2026, 18:30.
+Customer: My meter reading is 15240.
+  understand: model [('meter_reading', {'reading': 15240}, [])]
+  step 1 [model] think: previous reading comes first
+    act: get_previous_meter_reading {}
+    observe: OK meter_no=MTR-70037; previous_reading=15020; reading_date=2026-10-31
+  step 2 [model] think: previous reading is known, now propose the new one
+    act: submit_meter_reading {'reading': 15240}
+    observe: OK meter_no=MTR-70037; cycle=2026-11; previous_reading=15020; reading=15240; units=220 AWAITING CONFIRMATION: submit meter reading 15240 for 2026-11 (previous 15020, usage 220 units)
+  context understand: 979 -> 979 tokens (+400 reply <= 3000) cut: nothing
+  context act_1: 928 -> 928 tokens (+400 reply <= 3000) cut: nothing
+  context act_2: 968 -> 968 tokens (+400 reply <= 3000) cut: nothing
+  3 model calls, 2875 in / 66 out, 42.2s, reply: template 
+ServiceMate: Please confirm: shall I submit meter reading 15240 for 2026-11 (previous 15020, usage 220 units)? Reply yes or no. Nothing has been changed yet.
+Customer: yes
+  understand: fast_path [('confirm', {}, [])]
+  0 model calls, 0 in / 0 out, 0.0s, reply: template 
+ServiceMate: Done. Your reading 15240 for 2026-11 is saved. Usage: 220 units. Your reference is MR-202611-C98A70.
+Customer: Please remember that I prefer SMS.
+  understand: model_repaired [('memory_save', {'key': 'contact_channel', 'value': 'SMS'}, [])]
+  step 1 [model] think: propose saving the preference
+    act: update_customer_memory {'key': 'contact_channel', 'value': 'SMS'}
+    observe: OK key=contact_channel AWAITING CONFIRMATION: remember your contact channel: SMS
+  context understand: 1096 -> 1062 tokens (+400 reply <= 3000) cut: ['t2-assistant:summarised', 't1-assistant:summarised', 't2-user:summarised', 't1-user:summarised']
+  context act_1: 924 -> 924 tokens (+400 reply <= 3000) cut: nothing
+  2 model calls, 1986 in / 47 out, 30.7s, reply: template 
+ServiceMate: Please confirm: shall I remember your contact channel: SMS? Reply yes or no. Nothing has been changed yet.
+Customer: yes
+  understand: fast_path [('confirm', {}, [])]
+  0 model calls, 0 in / 0 out, 0.0s, reply: template 
+ServiceMate: Done. I've saved your contact channel: SMS.
+Customer: What do you remember about me?
+  understand: model [('memory_recall', {}, [])]
+  step 1 [model] think: read what is stored
+    act: retrieve_customer_memory {}
+    observe: OK facts=[label=Contact channel, value=SMS, updated=2026-11-20]; events=[date=2026-11-20, summary=Submitted meter reading 15240, reference MR-202611-C98A70 | date=2026-11-20, summary=Asked about the a
+  context understand: 1149 -> 1081 tokens (+400 reply <= 3000) cut: ['t3-user:summarised', 't4-assistant:summarised', 't3-assistant:summarised', 't2-assistant:summarised', 't1-assistant:summarised', 't4-user:summarised', 't2-user:summarised', 't1-user:summarised']
+  context act_1: 917 -> 917 tokens (+400 reply <= 3000) cut: nothing
+  2 model calls, 1998 in / 36 out, 24.1s, reply: template 
+ServiceMate: I remember: contact channel: SMS. Past requests: 20 Nov 2026: Submitted meter reading 15240, reference MR-202611-C98A70; 20 Nov 2026: Asked about the active outage in Lakeview; 20 Nov 2026: Checked the 2026-10 bill.
+
+--- program start 2 (new process), session date 2026-11-27
+[process 10495 | session S-85e13a109d | 2026-11-27 | Qwen3-0.6B-Q4_K_M]
+ServiceMate: Welcome back, Asha. I'm ServiceMate. Last time (20 Nov 2026): Submitted meter reading 15240, reference MR-202611-C98A70. How can I help?
+Customer: What do you remember about me?
+ServiceMate: I remember: contact channel: SMS. Past requests: 20 Nov 2026: Submitted meter reading 15240, reference MR-202611-C98A70; 20 Nov 2026: Asked about the active outage in Lakeview; 20 Nov 2026: Checked the 2026-10 bill.
+
+--- database check
+meter_submissions: [(15240, 'MR-202611-C98A70')]
+memory_facts: [('contact_channel', 'SMS')]
+
+$ python -m pytest -q
+[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m        [100%][0m
+[32m[32m[1m65 passed[0m[32m in 24.87s[0m[0m

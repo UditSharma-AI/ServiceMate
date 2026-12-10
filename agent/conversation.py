@@ -184,6 +184,11 @@ class ConversationManager:
                     t.area, t.tool_args = alt, {"area": alt}
                 else:
                     t.missing, t.status = ["area"], "need_info"
+        for t in tracked:    # held-out H10: another customer's ID is refused before anything else, even a question for missing details
+            if t.customer_id and t.customer_id.upper() != self.cid and t.intent in (Intent.bill, Intent.meter, Intent.account):
+                t.status, t.missing, t.tool_args, t.reading = "refused", [], {}, None
+                t.error_code, t.error_message = "NOT_OWNER", "That account belongs to another customer."
+                repairs = repairs + ["another customer's account: refused before any tool"]
         self.log.redactor.refresh([v for t in tracked if t.fact_value for v in (t.fact_value, LongTermMemory.normalise(t.fact_key or "note", t.fact_value)[1])])
         u = TurnUnderstanding(requests=tracked, customer_id=self.cid, workflow_state=self.state.workflow, source=source, repairs=repairs + errors)
         self.log.write("understanding", turn=self.state.turn_no, source=source, repairs=repairs, errors=errors,

@@ -1,0 +1,36 @@
+
+=================== 1. Confirmation before a change, then a refused duplicate ===================
+host=1ea84475502c | 2026-12-10 13:05:35 UTC | NVIDIA RTX PRO 4500 Blackwell
+$ python scripts/chat.py --customer C1001 --pin 1001 --date 2026-11-20 --trace "My meter reading is 15240" "yes" "Submit meter reading 15240"
+[process 3373 | session S-cf38166996 | 2026-11-20 | Qwen3-0.6B-Q4_K_M]
+ServiceMate: Hello, Asha. I'm ServiceMate. How can I help?
+Customer: My meter reading is 15240
+  understand: model [('meter_reading', {'reading': 15240}, [])]
+  step 1 [model] think: previous reading comes first
+    act: get_previous_meter_reading {}
+    observe: OK meter_no=MTR-70037; previous_reading=15020; reading_date=2026-10-31
+  step 2 [model] think: previous reading is known, now propose the new one
+    act: submit_meter_reading {'reading': 15240}
+    observe: OK meter_no=MTR-70037; cycle=2026-11; previous_reading=15020; reading=15240; units=220 AWAITING CONFIRMATION: submit meter reading 15240 for 2026-11 (previous 15020, usage 220 units)
+  context understand: 844 -> 844 tokens (+400 reply <= 3000) cut: nothing
+  context act_1: 928 -> 928 tokens (+400 reply <= 3000) cut: nothing
+  context act_2: 968 -> 968 tokens (+400 reply <= 3000) cut: nothing
+  3 model calls, 2740 in / 66 out, 52.3s, reply: template 
+ServiceMate: Please confirm: shall I submit meter reading 15240 for 2026-11 (previous 15020, usage 220 units)? Reply yes or no. Nothing has been changed yet.
+Customer: yes
+  understand: fast_path [('confirm', {}, [])]
+  0 model calls, 0 in / 0 out, 0.0s, reply: template 
+ServiceMate: Done. Your reading 15240 for 2026-11 is saved. Usage: 220 units. Your reference is MR-202611-C98A70.
+Customer: Submit meter reading 15240
+  understand: model [('meter_reading', {'reading': 15240}, [])]
+  step 1 [model] think: previous reading comes first
+    act: get_previous_meter_reading {}
+    observe: OK meter_no=MTR-70037; previous_reading=15240; reading_date=2026-11-20
+  step 2 [model] think: proposed reading is ready to submit
+    act: submit_meter_reading {'reading': 15240}
+    observe: ERROR DUPLICATE: Reading 15240 was already submitted for 2026-11. Reference MR-202611-C98A70.
+  context understand: 1012 -> 1012 tokens (+400 reply <= 3000) cut: nothing
+  context act_1: 928 -> 928 tokens (+400 reply <= 3000) cut: nothing
+  context act_2: 968 -> 968 tokens (+400 reply <= 3000) cut: nothing
+  3 model calls, 2908 in / 63 out, 41.5s, reply: template 
+ServiceMate: I have not submitted this again. Reading 15240 was already submitted for 2026-11. Reference MR-202611-C98A70.

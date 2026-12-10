@@ -62,9 +62,10 @@ def rule_understand(text: str, areas: list[str]) -> list[Request]:
     if re.search(r"\b(forget|delete|erase|remove)\b", t):
         key = next((k for k, p in FORGET_WORDS if re.search(p, t)), "note")
         return [Request(intent=Intent.mem_forget, fact_key=key)]
-    if re.search(r"what (do|did|have) you (remember|know|stored?|saved?)|remember about me", t):
+    if re.search(r"what (do|did|have) you (remember|know|stored?|saved?)|remember about me|"
+                 r"(everything|all|what) (that )?you(?:'ve| have)? (kept|stored|saved|remembered|know)( about me)?", t):
         return [Request(intent=Intent.mem_recall)]
-    if re.search(r"\b(remember|note that|i prefer|call me|from now on|save my)\b", t):
+    if re.search(r"\b(remember|note that|keep in mind|i prefer|call me|from now on|save my)\b", t):
         for k, p in FACT_RULES:
             if m := p.search(text):
                 out.append(Request(intent=Intent.mem_save, fact_key=k, fact_value=m.group(1)))
@@ -175,6 +176,10 @@ def check_against_text(reqs: list[Request], text: str, areas: list[str]) -> tupl
             if sum(x in low for x in w) < 0.6 * len(w):
                 notes.append("dropped a fact the customer did not say")
                 r.fact_value = None
+        if r.intent == Intent.mem_save and r.fact_key == "preferred_name" and r.fact_value and \
+                r.fact_value.strip(" .!\"'").lower() in CHANNELS and not re.search(r"\b(call me|my name is|name)\b", low):
+            r.fact_key = "contact_channel"
+            notes.append("a contact channel is not a name")
         if r.intent == Intent.mem_save and r.fact_key == "contact_channel" and r.fact_value and \
                 LongTermMemory.normalise("contact_channel", r.fact_value)[1] not in CHANNELS.values():
             notes.append("dropped a contact channel that does not exist")
@@ -191,6 +196,9 @@ def check_against_text(reqs: list[Request], text: str, areas: list[str]) -> tupl
             if r.fact_key is None or (said_key and said_key != r.fact_key):
                 r.fact_key = said_key or "note"
                 notes.append("recovered what to forget from the customer's text")
+        if r.intent == Intent.mem_save and not r.fact_value and any(x.intent == Intent.mem_recall for x in rule_understand(text, areas)):
+            r = Request(intent=Intent.mem_recall)    # held-out H11: "Show everything you've kept about me" read as three saves
+            notes.append("the customer asked what is stored, not to store something")
         if r.intent == Intent.mem_save and not r.fact_value and not re.search(r"remember|note|prefer|call me|\bmy\b|\bi\b|\bsave\b|keep", low):
             r = Request(intent=Intent.oos)
             notes.append("not a statement about the customer, so nothing to remember")
