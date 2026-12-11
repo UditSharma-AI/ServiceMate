@@ -11,7 +11,7 @@ BITS Pilani WILP, M.Tech AI and ML, AIMLCZG521 Conversational AI, Group Assignme
 | Ritu Saxena | 2025AB05142 | 25% |
 | Soumya Jha | 2025AA05216 | 25% |
 
-Contribution shares are as agreed by the team; responsibilities and commits per member are in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). The demo video link is on the first page of the report.
+Contribution shares are as agreed by the team; responsibilities and commits per member are in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
 **Problem.** Customers contact an electricity supplier mostly to ask what they owe, whether there is an outage, and to give a meter reading. A chatbot for this must not invent amounts, change billing data without consent, show another customer's account or claim a change that did not happen, and in V31 every model prompt, including 400 tokens reserved for the reply, must fit in 3,000 tokens.
 
@@ -23,6 +23,12 @@ Contribution shares are as agreed by the team; responsibilities and commits per 
 | "There is no electricity in my area" | Looks up the registered area, then the outage record. Says so when no restoration time is recorded |
 | "My meter reading is 15240" | Gets the previous reading, checks the rules, asks for a yes, saves once, returns a reference |
 | "Remember that I prefer SMS" / "Forget my name" | Asks first, then saves, replaces or deletes the memory everywhere it is stored |
+
+## Demo video
+
+**ConvAI Assignment Group 139 - Prerequisite Assignment Demo Video Recording (11 December 2026)**: [open on Microsoft Stream](https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025ab05319_wilp_bits-pilani_ac_in/IQCqELLVlw4USZZSaccPrDolATRZxueqxGVYonDaaiTLq2k?e=NpNnGL)
+
+The link is also on the first page of the report and in [DEMO_VIDEO_LINK.txt](DEMO_VIDEO_LINK.txt). The MP4 itself is not part of the repository.
 
 ## Start here
 
