@@ -1,0 +1,10 @@
+# Same bytes on Windows and Linux. The log's SHA-256 is printed in the report, so Git must never change its line endings.
+* text=auto eol=lf
+logs/*.jsonl -text
+*.png binary
+*.pdf binary
+*.ttf binary
+*.gguf binary
+assets/evidence_prayogshala/** -text
+assets/screenshots_prayogshala/** binary
+reports/groq/*.json -text
