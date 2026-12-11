@@ -40,6 +40,10 @@ def runs(markup):
                 if m := re.search(r"color=['\"]#?([0-9a-f]{6})", t):
                     cur["color"] = m.group(1)
                 st.append(cur)
+            elif t.startswith("<a "):
+                if m := re.search(r"href=['\"]([^'\"]+)", tok):
+                    cur["link"] = html.unescape(m.group(1))
+                st.append(cur)
             elif t.startswith("<br"):
                 out.append({**st[-1], "t": "", "br": True})
             elif t.startswith("</") and len(st) > 1:

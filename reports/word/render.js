@@ -12,6 +12,7 @@ const FONT = "Calibri", MONO = "Consolas";
 
 function tr(r, size, extra = {}) {
   if (r.br) return new TextRun({ break: 1 });
+  if (r.link) return new D.ExternalHyperlink({ link: r.link, children: [new TextRun({ text: r.t, font: FONT, size, color: "1F4E8C", underline: {} })] });
   return new TextRun({ text: r.t, bold: !!r.b || extra.bold, italics: !!r.i, font: r.mono ? MONO : FONT, size: r.mono ? Math.max(size - 3, 14) : size,
     color: r.color || extra.color });
 }
