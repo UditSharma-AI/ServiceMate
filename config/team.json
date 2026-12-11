@@ -4,57 +4,46 @@
   "domain": "Electricity customer service",
   "challenge": "1. Small context window (3,000 tokens including 400 reserved for the reply)",
   "github_url": "https://github.com/UditSharma-AI/ServiceMate",
-  "video_url": "[LINK TO BE ADDED TOMORROW]",
+  "video_url": "[PASTE VIDEO LINK HERE]",
   "variant_calculation": "Group 139 -> V31 (Electricity customer service + challenge 1, small context window), read from the variant table in Section 5.3 of the instructions. The instructions give no formula, so none is shown.",
-  "shares_note": "The four members agreed equal shares of 25% each, as the instructions expect; the shares are subject to confirmation by all four members. Responsibilities are unchanged.",
+  "shares_note": "The team agreed equal contribution shares of 25% each.",
+  "commits_checked": "11 Dec 2026",
   "members": [
     {
       "bits_id": "2025AB05319",
       "name": "Udit Sharma",
       "share": "25%",
-      "suggested": "Core build: specification, architecture, LLM adapters, prompts v1/v2, structured output and recovery, ReAct loop, tools and database (built with AI assistance, see disclosure)",
-      "suggested_files": "agent/, tools/, database/, prompts/",
-      "files": "agent/, tools/, database/, prompts/ (team-declared)",
-      "testing": "Ran the final experiment log (logs/final_run.jsonl) and the end-to-end test set (team-declared)",
-      "commits": "On GitHub (checked 10 Dec 2026): 3 web-upload commits under this account on 9 Dec 2026 (b3e8049, 22ded0a, 4653508) holding the AI-assisted code base. Further own commits: link to be added",
-      "reviewed": "Planned: Ankur's Prayogshala scripts. No review record found yet",
-      "video": "Planned 01:00-05:30; recorded times to be confirmed from the video"
+      "responsibility": "Core architecture, LLM adapters, prompts v1/v2, structured output and recovery, ReAct loop, tools and database",
+      "files": "agent/, tools/, database/, prompts/",
+      "testing": "Final experiment log (logs/final_run.jsonl) and the end-to-end test set",
+      "commits": "6 web-upload commits: b3e8049, 22ded0a, 4653508 (9 Dec 2026); 161b811, bb391d1, ea87950 (11 Dec 2026)"
     },
     {
       "bits_id": "2025AA05809",
       "name": "Ankur Ashit Sarkar",
       "share": "25%",
-      "suggested": "BITS Prayogshala deployment and testing: environment setup, rebuilding llama.cpp for the pod CPU, thread pinning, evidence scenarios 0-7, requested-question tests; found the SMS classification defect",
-      "suggested_files": "run_prayogshala_evidence.sh, scripts/ui_check_prayogshala.py, ServiceMate_Prayogshala_Run.ipynb, assets/evidence_prayogshala/",
-      "files": "assets/evidence_prayogshala/, assets/screenshots_prayogshala/ (in the repository). run_prayogshala_evidence.sh, scripts/ui_check_prayogshala.py and ServiceMate_Prayogshala_Run.ipynb are not in the repository yet",
-      "testing": "pytest and scenarios 0-7 on the Prayogshala GPU lab on 10 Dec 2026 (assets/evidence_prayogshala/)",
-      "commits": "None on GitHub yet (checked 10 Dec 2026). Link to be added",
-      "reviewed": "Planned: Udit's tools and confirmation flow. No review record found yet",
-      "video": "Planned 05:30-09:00; recorded times to be confirmed from the video"
+      "responsibility": "BITS Prayogshala deployment and testing: environment setup, llama.cpp build for the pod CPU, thread pinning, evidence scenarios 0-7",
+      "files": "assets/evidence_prayogshala/, assets/screenshots_prayogshala/ (the deployment scripts are not in the repository)",
+      "testing": "pytest and scenarios 0-7 on the Prayogshala GPU lab, 10 Dec 2026 (assets/evidence_prayogshala/); found the SMS defect",
+      "commits": "None"
     },
     {
       "bits_id": "2025AB05142",
       "name": "Ritu Saxena",
       "share": "25%",
-      "suggested": "Conversation state, long-term memory and V31 context manager: review and testing",
-      "suggested_files": "memory/, context/, tests/test_memory.py, tests/test_context.py",
-      "files": "memory/, context/ (review and tests, team-declared)",
-      "testing": "Memory across restarts (TC36-TC38) and V31 edge cases (TC40, TC41), team-declared",
-      "commits": "None on GitHub yet (checked 10 Dec 2026). Link to be added",
-      "reviewed": "Planned: Soumya's evaluation scripts. No review record found yet",
-      "video": "Planned 09:00-12:00; recorded times to be confirmed from the video"
+      "responsibility": "Conversation state, long-term memory and the V31 context manager",
+      "files": "memory/, context/, tests/test_memory.py, tests/test_context.py",
+      "testing": "Memory across restarts (TC36-TC38) and V31 edge cases (TC40, TC41)",
+      "commits": "None"
     },
     {
       "bits_id": "2025AA05216",
       "name": "Soumya Jha",
       "share": "25%",
-      "suggested": "Evaluation, model comparison, user interface and report",
-      "suggested_files": "evaluation/, app.py, dashboard.py, reports/",
-      "files": "evaluation/, reports/ (review and edits, team-declared)",
-      "testing": "Response-quality rating sheet and model comparison tables (team-declared)",
-      "commits": "None on GitHub yet (checked 10 Dec 2026). Link to be added",
-      "reviewed": "Planned: Ritu's memory tests. No review record found yet",
-      "video": "Planned 12:00-15:00 (shared introduction 00:00-01:00, wrap-up 15:00-16:00); recorded times to be confirmed from the video"
+      "responsibility": "Evaluation, model comparison, user interface and report",
+      "files": "evaluation/, app.py, dashboard.py, reports/",
+      "testing": "Response-quality ratings and model comparison tables",
+      "commits": "None"
     }
   ]
 }

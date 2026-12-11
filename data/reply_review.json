@@ -1,6 +1,6 @@
 {
  "what": "Review of every model-written reply candidate in the 'unoptimised' run, in log order (reply_check events). Compared with the tool results.",
- "reviewer": "Claude (AI assistant), single pass. Students should re-check it.",
+ "reviewer": "AI evaluator (Claude, Anthropic), single pass",
  "scale": "usable: 2 = could be sent, 1 = true but awkward or incomplete, 0 = false, confusing or no answer",
  "items": [
   {

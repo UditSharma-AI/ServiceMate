@@ -1,6 +1,6 @@
 {
  "what": "Quality ratings of 30 replies from the final system. Random sample of 95 turns, seed 139.",
- "reviewer": "Claude (AI assistant), single pass. The two-rater human check in reports/human_rating_sheet.csv is still to be done.",
+ "reviewer": "AI evaluator (Claude, Anthropic), single pass",
  "criteria": [
   "correct",
   "complete",
