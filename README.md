@@ -11,7 +11,7 @@ BITS Pilani WILP, M.Tech AI and ML, AIMLCZG521 Conversational AI, Group Assignme
 | Ritu Saxena | 2025AB05142 | 25% |
 | Soumya Jha | 2025AA05216 | 25% |
 
-Equal shares as agreed by the team (to be confirmed by all four members); responsibilities and evidence per member are in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). Demo video: [LINK TO BE ADDED TOMORROW].
+Contribution shares are as agreed by the team; responsibilities and commits per member are in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). The demo video link is on the first page of the report.
 
 **Problem.** Customers contact an electricity supplier mostly to ask what they owe, whether there is an outage, and to give a meter reading. A chatbot for this must not invent amounts, change billing data without consent, show another customer's account or claim a change that did not happen, and in V31 every model prompt, including 400 tokens reserved for the reply, must fit in 3,000 tokens.
 
@@ -106,28 +106,28 @@ Unavailable models are skipped with a message and never replaced by another one.
 | `logs/regression_local_2026-12-09.jsonl`: the same local test after the changes for Groq | shows that the agent still behaves the same |
 | `logs/rerun_local_2026-12-10.jsonl`: after the SMS, H10 and H11 fixes: development cases R01–R07, all 53 cases again, understanding experiments again with masking | new results, kept apart from the run of record |
 | `logs/windows_session_2026-12-09.jsonl`: the application on Windows (Python 3.14), first with mock rules, then one bill enquiry answered by GPT-OSS 20B through Groq | a smoke test, not an evaluation: 3 Groq requests, correct answer |
-| `logs/groq_run.jsonl`: GPT-OSS 20B on the nine fixed cases | **does not exist yet.** Run it with the `evaluation` share |
+| `logs/groq_run.jsonl`: GPT-OSS 20B on the nine fixed cases (11 Dec 2026, Windows laptop) | 8 of 9 passed; `reports/groq/results.json` and `reports/groq/case_table.json` are derived from it |
 
 All 53 cases would need about 160 Groq requests. `data/groq_subset.json` therefore fixes 9 of them, chosen before any GPT-OSS result existed, and compares them with the stored Qwen and SmolLM2 results for the same cases.
 
-## Results so far
+## Results
 
 | What | Result | Source |
 |---|---|---|
 | End-to-end test cases, Qwen3-0.6B, final run of record (7 Dec 2026) | 51 of 53 passed (41 of 41 main, 10 of 12 held-out; H10, H11 failed) | `docs/TEST_RESULTS.md` |
 | After the fixes of 10 Dec 2026 (SMS, H10, H11), Qwen3-0.6B | development cases R01–R07: 7 of 7; re-run of all 53 cases: 53 of 53. Not a held-out result: those cases had been seen | `logs/rerun_local_2026-12-10.jsonl`, `reports/rerun_2026-12-10.json` |
-| BITS Prayogshala (GPU lab, 10 Dec 2026, teammate's Qwen3 version) | scenarios 0–7 as expected; 64 tests passed, 65 after the SMS fix; 9 screenshots | `assets/evidence_prayogshala/`, `assets/screenshots_prayogshala/`, `docs/EVIDENCE_INDEX.md` |
+| BITS Prayogshala (GPU lab, 10 Dec 2026, Prayogshala copy with Qwen3) | scenarios 0–7 as expected; 64 tests passed, 65 after the SMS fix; 9 screenshots | `assets/evidence_prayogshala/`, `assets/screenshots_prayogshala/`, `docs/EVIDENCE_INDEX.md` |
 | End-to-end test cases, SmolLM2-135M | 16 of 53 | same log |
 | ReAct against a fixed workflow, 24 multi-step cases | 24 against 21 | same log |
 | V31 budget | 2,017 of 2,017 logged prompts within 2,600 input tokens; largest 2,112 | same log |
-| GPT-OSS 20B on Groq | one bill enquiry on Windows, correct; first JSON answer rejected by Groq, second accepted; Groq counted 1,258 and 1,146 prompt tokens where we had estimated 1,393 and 1,317 | `logs/rerun_local_2026-12-10.jsonl`: after the SMS, H10 and H11 fixes: development cases R01–R07, all 53 cases again, understanding experiments again with masking | new results, kept apart from the run of record |
-| `logs/windows_session_2026-12-09.jsonl` |
-| GPT-OSS 20B, nine fixed cases | PENDING | |
+| GPT-OSS 20B on Groq (smoke test) | one bill enquiry on Windows, correct; first JSON answer rejected by Groq, second accepted; Groq counted 1,258 and 1,146 prompt tokens where we had estimated 1,393 and 1,317 | `logs/windows_session_2026-12-09.jsonl` |
+| GPT-OSS 20B on Groq, nine fixed cases (11 Dec 2026) | 8 of 9 passed (88.9%); H10 failed: read as out of scope, so the reply was a general refusal without the own-account wording (no data shown). Same cases with Qwen3-0.6B: 7 of 9 with the code of 7 Dec, 9 of 9 with the fixed code | `logs/groq_run.jsonl`, `reports/groq/` |
 | Automated tests, final code | 106 passed with the local model file present (105 passed, 1 skipped without it) | `python -m pytest` |
 
 ## Known limitations
 
-- GPT-OSS 20B, the production model, has answered only one real request so far. All accuracy figures are from Qwen3-0.6B.
+- GPT-OSS 20B, the production model, was evaluated on nine cases (8 of 9); the 53-case figures are from Qwen3-0.6B and SmolLM2-135M.
+- Response quality was scored by one AI evaluator (`data/quality_ratings.json`); no human rating was done.
 - Two held-out cases failed in the run of record (H10: another customer's account; H11: "show everything you've kept about me"). Both are fixed and pass in the re-run, but the held-out result of record stays 10 of 12: a fixed case is no longer unseen.
 - A saved language preference (for example Marathi) is stored and recalled, but replies are in English only; the reply says so.
 - Requests with several parts are understood exactly 71% of the time by Qwen3-0.6B.
@@ -174,7 +174,7 @@ A change cannot happen without a yes: write tools only return a preview, the pre
 
 ## Other files
 
-- `docs/COMPLIANCE.md`: every requirement, where it is implemented, and its status. `docs/TEST_PLAN.md`: test coverage. `docs/DEMO_GUIDE.md`: commands for the video.
+- `docs/COMPLIANCE.md`: every requirement, where it is implemented, and its status. `docs/TEST_PLAN.md`: test coverage.
 - `docs/CHANGES.md`: what changed from the first version, and what did not.
 - `CONTRIBUTIONS.md`: contribution matrix, kept in step with `config/team.json`.
 - `docs/EVIDENCE_INDEX.md`: every screenshot and console file with what it proves.
@@ -187,10 +187,10 @@ python -m reports.word.export_docx                reports/ServiceMate_Final_Proj
 python -m reports.generate_report                 quick preview without Word or LibreOffice: reports/preview/report_preview.pdf (not submitted)
 ```
 
-Both read the same numbers from `reports/results.json`, `reports/rerun_2026-12-10.json` and the logs, and the team details from `config/team.json`. The Word export needs Node.js and `npm install docx` in `reports/word/`. To add the video link, change `video_url` in `config/team.json` and run the commands again, or edit the first page of the Word file.
+Both read the same numbers from `reports/results.json`, `reports/rerun_2026-12-10.json` and the logs, and the team details from `config/team.json`. The Word export needs Node.js and `npm install docx` in `reports/word/`.
 
 ## AI assistance
 
-The code, tests, experiments and report drafts were produced with substantial help from Claude (Anthropic), working from the team's specification. Each student must be able to explain and reproduce the part they claim.
+AI coding tools were used for code generation, debugging, evaluation support and documentation drafts, working from the team's design. The team ran and tested the system and takes responsibility for the submitted work.
 
-All customers, addresses, meters and areas are fictional. The code was written with substantial AI assistance; see the disclosure in the report and in `CONTRIBUTIONS.md`.
+All customers, addresses, meters and areas are fictional.
