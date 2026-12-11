@@ -1,6 +1,6 @@
 # Evidence index
 
-Files are copied unchanged from the teammate archive of 10 Dec 2026 (SHA-256 prefixes below). All Prayogshala evidence was produced on the AIMLCZG521 GPU lab with the local Qwen3-0.6B model and the teammate's code of 7 Dec 2026 plus the SMS fix; it does not use the Groq version. `assets/screenshots/` holds screenshots of the current interface (neutral grey theme of 11 Dec 2026), taken by `scripts/ui_check.py` on the development computer in mock mode (keyword rules, no language model): they show the interface only, not model quality. The earlier development-computer screenshots and console files were removed on 11 Dec 2026 because the Prayogshala files cover the same scenarios; they remain in the Git history.
+Files are copied unchanged from the Prayogshala archive of 10 Dec 2026 (Ankur Ashit Sarkar) (SHA-256 prefixes below). All Prayogshala evidence was produced on the AIMLCZG521 GPU lab with the local Qwen3-0.6B model and the teammate's code of 7 Dec 2026 plus the SMS fix; it does not use the Groq version. `assets/screenshots/` holds screenshots of the current interface (neutral grey theme of 11 Dec 2026), taken by `scripts/ui_check.py` on the development computer in mock mode (keyword rules, no language model): they show the interface only, not model quality. The earlier development-computer screenshots and console files were removed on 11 Dec 2026 because the Prayogshala files cover the same scenarios; they remain in the Git history.
 
 ## Screenshots (`assets/screenshots_prayogshala/`)
 
@@ -26,7 +26,7 @@ Files are copied unchanged from the teammate archive of 10 Dec 2026 (SHA-256 pre
 | E3 | 3_restart_continues_task.txt | Process killed after step 1 (exit 137), task continued by a new process (3(d)) | Prayogshala | `c388e390e2c8e64f` |
 | E4 | 4_memory_across_restarts.txt | Memory across four program starts on three dates: save, change, forget (7(c) scenario 3) | Prayogshala | `d0566b0aa15282f6` |
 | E5 | 5_lifecycle_outage_trace.txt | Lifecycle trace with tokens: outage enquiry (1(d)) | Prayogshala | `1c90753e1ab94cc9` |
-| E6 | 6_pytest.txt | Automated tests on the pod: 64 passed (teammate version of 7 Dec, before the SMS fix) | Prayogshala | `1819082d1c514c6c` |
+| E6 | 6_pytest.txt | Automated tests on the pod: 64 passed (Prayogshala copy of the code of 7 Dec, before the SMS fix) | Prayogshala | `1819082d1c514c6c` |
 | E7 | 7_requested_questions.txt | Requested questions, first run: exposed the SMS defect (saved as preferred name) | Prayogshala | `c7f3ede07ee5052c` |
 | E7b | 7b_requested_questions_after_fix.txt | Requested questions after the SMS fix: contact channel SMS, recalled after a new program start; 65 passed | Prayogshala | `ffe792fb3ffcae6f` |
 | E7c | 7_checks.json | Summary of the requested checks (5 pass, 1 fail before the fix) | Prayogshala | `58303f71a169bcb7` |

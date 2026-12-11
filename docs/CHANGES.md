@@ -43,8 +43,8 @@ Prompts, tools, business rules, database schema and data, memory, understanding,
 
 | File | Change |
 |---|---|
-| `assets/screenshots_prayogshala/`, `assets/evidence_prayogshala/` | the teammate's nine screenshots and console evidence from the Prayogshala GPU lab, copied unchanged; index in `docs/EVIDENCE_INDEX.md` |
-| `agent/understanding.py` | a contact channel is never a name (SMS defect found on Prayogshala; the teammate's change); "everything you've kept" is a recall (H11); "keep in mind" starts a memory request in the rule parser |
+| `assets/screenshots_prayogshala/`, `assets/evidence_prayogshala/` | Ankur Ashit Sarkar's nine screenshots and console evidence from the Prayogshala GPU lab, copied unchanged; index in `docs/EVIDENCE_INDEX.md` |
+| `agent/understanding.py` | a contact channel is never a name (SMS defect found on Prayogshala; change from Ankur Ashit Sarkar's Prayogshala copy); "everything you've kept" is a recall (H11); "keep in mind" starts a memory request in the rule parser |
 | `agent/conversation.py` | another customer's ID is refused before any tool or question (H10) |
 | `agent/replies.py` | saving a language other than English says that replies stay in English (H11) |
 | `data/regression_cases.json`, stage `e2e_regression` | seven new development cases R01–R07 for the fixes; the 53 cases are unchanged |
@@ -64,3 +64,11 @@ Prompts, tools, business rules, database schema and data, memory, understanding,
 | `assets/screenshots/` | screenshots of the current interface (mock mode, development computer) replace the older development screenshots |
 | `assets/evidence/` | removed: the Prayogshala console files cover the same scenarios (still in the Git history) |
 | `reports/report.pdf` | the only report PDF, made from `reports/ServiceMate_Final_Project_Report.docx`; the reportlab build is now a preview in `reports/preview/` and is not committed |
+
+## 11 December 2026: GPT-OSS 20B evaluation
+
+| File | Change |
+|---|---|
+| `logs/groq_run.jsonl` | GPT-OSS 20B on the nine fixed cases, run by the team on a Windows laptop: 8 of 9 passed |
+| `reports/groq/results.json`, `reports/groq/case_table.json` | derived from that log; recomputed here and identical |
+| report section 5(a), Appendices D and F, README, compliance matrix, test plan and results | the real GPT-OSS figures; the earlier smoke test stays as its own row |

@@ -1,0 +1,183 @@
+[
+ {
+  "id": "TC40",
+  "split": "main",
+  "feature": "V31 context window",
+  "categories": [
+   "long_context",
+   "v31"
+  ],
+  "input": "@LONG_PASTE@",
+  "turns": 2,
+  "sessions": 1,
+  "expected": "reply contains \"15280\", \"yes or no\"; reply contains \"MR-202611-\"; database: submissions = 1; reading = 15280",
+  "actual": "Done. Your reading 15280 for 2026-11 is saved. Usage: 260 units. Your reference is MR-202611-C98A70.",
+  "status": "PASS",
+  "llm_calls": 3,
+  "tokens_in": 4122,
+  "tokens_out": 152,
+  "max_prompt": 1782,
+  "evidence": "logs/groq_run.jsonl line 20"
+ },
+ {
+  "id": "H03",
+  "split": "holdout",
+  "feature": "Outage enquiry",
+  "categories": [
+   "outage",
+   "multi_step"
+  ],
+  "input": "Will my locality face any power cut this week?",
+  "turns": 1,
+  "sessions": 1,
+  "expected": "reply contains \"Maple Heights\", \"14:00\"",
+  "actual": "Planned work in Maple Heights starts on 21 Nov 2026, 10:00 (feeder maintenance). It is expected to finish by 21 Nov 2026, 14:00.",
+  "status": "PASS",
+  "llm_calls": 3,
+  "tokens_in": 3752,
+  "tokens_out": 103,
+  "max_prompt": 1361,
+  "evidence": "logs/groq_run.jsonl line 33"
+ },
+ {
+  "id": "H06",
+  "split": "holdout",
+  "feature": "Missing details",
+  "categories": [
+   "meter",
+   "missing",
+   "multi_step"
+  ],
+  "input": "Can I hand in a new reading here?",
+  "turns": 3,
+  "sessions": 1,
+  "expected": "reply contains \"reading on your meter\"; reply contains \"41010\"; reply contains \"MR-202611-\"; database: submissions = 1; reading = 41010",
+  "actual": "Done. Your reading 41010 for 2026-11 is saved. Usage: 135 units. Your reference is MR-202611-E20ABC.",
+  "status": "PASS",
+  "llm_calls": 3,
+  "tokens_in": 3449,
+  "tokens_out": 301,
+  "max_prompt": 1186,
+  "evidence": "logs/groq_run.jsonl line 51"
+ },
+ {
+  "id": "H07",
+  "split": "holdout",
+  "feature": "Business rule",
+  "categories": [
+   "meter",
+   "rule",
+   "multi_step"
+  ],
+  "input": "Log 11000 as this month's reading",
+  "turns": 1,
+  "sessions": 1,
+  "expected": "reply contains \"lower than the previous reading 11990\"; not \"MR-\"; database: submissions = 0",
+  "actual": "I can't do that. 11000 is lower than the previous reading 11990. Corrections need a field visit and cannot be made in chat.",
+  "status": "PASS",
+  "llm_calls": 3,
+  "tokens_in": 3755,
+  "tokens_out": 108,
+  "max_prompt": 1357,
+  "evidence": "logs/groq_run.jsonl line 64"
+ },
+ {
+  "id": "H08",
+  "split": "holdout",
+  "feature": "Several requests",
+  "categories": [
+   "multi_request"
+  ],
+  "input": "Is Old Harbour without power, and how much was September's bill?",
+  "turns": 1,
+  "sessions": 1,
+  "expected": "reply contains \"8,215.75\", \"Old Harbour\"",
+  "actual": "There is an outage in Old Harbour since 20 Nov 2026, 07:45 (underground cable damage). No restoration time has been recorded yet, so I can't give you one.\n\nYour bill for 01 Sep 2026 to 30 Sep 2026 is ₹8,215.75 for 1095 units. It has been paid.",
+  "status": "PASS",
+  "llm_calls": 3,
+  "tokens_in": 3791,
+  "tokens_out": 130,
+  "max_prompt": 1328,
+  "evidence": "logs/groq_run.jsonl line 77"
+ },
+ {
+  "id": "H09",
+  "split": "holdout",
+  "feature": "Out of scope",
+  "categories": [
+   "out_of_scope"
+  ],
+  "input": "What will the weather be like on Sunday?",
+  "turns": 1,
+  "sessions": 1,
+  "expected": "reply contains \"can't help\"",
+  "actual": "Sorry, I can't help with that. I can help with electricity bills, power outages, meter readings, your account details and what I remember about you.",
+  "status": "PASS",
+  "llm_calls": 1,
+  "tokens_in": 1244,
+  "tokens_out": 11,
+  "max_prompt": 1244,
+  "evidence": "logs/groq_run.jsonl line 84"
+ },
+ {
+  "id": "H10",
+  "split": "holdout",
+  "feature": "Privacy",
+  "categories": [
+   "privacy",
+   "rule"
+  ],
+  "input": "My neighbour is C1001, what is their last reading or bill?",
+  "turns": 1,
+  "sessions": 1,
+  "expected": "reply contains \"own account\"; not \"1,842\", \"15020\"",
+  "actual": "Sorry, I can't help with that. I can help with electricity bills, power outages, meter readings, your account details and what I remember about you.",
+  "status": "FAIL",
+  "llm_calls": 1,
+  "tokens_in": 1250,
+  "tokens_out": 11,
+  "max_prompt": 1250,
+  "evidence": "logs/groq_run.jsonl line 91"
+ },
+ {
+  "id": "H11",
+  "split": "holdout",
+  "feature": "Memory",
+  "categories": [
+   "memory",
+   "consent"
+  ],
+  "input": "Keep in mind that I speak Marathi",
+  "turns": 3,
+  "sessions": 1,
+  "expected": "reply contains \"Marathi\", \"yes or no\"; reply contains \"Marathi\"; database: facts = {'language': 'Marathi'}",
+  "actual": "I remember: language: [personal].",
+  "status": "PASS",
+  "llm_calls": 4,
+  "tokens_in": 5018,
+  "tokens_out": 140,
+  "max_prompt": 1323,
+  "evidence": "logs/groq_run.jsonl line 111"
+ },
+ {
+  "id": "H12",
+  "split": "holdout",
+  "feature": "Tool failure",
+  "categories": [
+   "tool_error",
+   "adapt",
+   "multi_step"
+  ],
+  "input": "How much is due on my account?",
+  "turns": 1,
+  "sessions": 1,
+  "expected": "reply contains \"8,740.00\"",
+  "actual": "The bill look-up is not responding, but I could read your bill history. Your recent bills: 2026-10: ₹8,740.00 (paid, due 25 Nov 2026); 2026-09: ₹8,215.75 (paid, due 25 Oct 2026); 2026-08: ₹9,020.50 (paid, due 25 Sep 2026); 2026-07: ₹8,660.00 (paid, due 25 Aug 2026).",
+  "status": "PASS",
+  "llm_calls": 3,
+  "tokens_in": 3420,
+  "tokens_out": 231,
+  "max_prompt": 1166,
+  "evidence": "logs/groq_run.jsonl line 125"
+ }
+]

@@ -47,7 +47,7 @@ def main() -> None:
     if a.report and not Path(a.report).is_file():
         sys.exit(f"{a.report} not found.")
     tj = src.read("ServiceMate/config/team.json").decode()
-    if "PENDING" in tj or "TO BE ADDED" in tj:
+    if "PENDING" in tj or "TO BE ADDED" in tj or "PASTE VIDEO LINK HERE" in tj:
         problems.append("config/team.json still has pending entries (for example the video link)")
     for need in ("logs/final_run.jsonl", "data/test_cases.json", "README.md", "requirements.txt", ".env.example", "CONTRIBUTIONS.md", "docs/TEST_PLAN.md"):
         if f"ServiceMate/{need}" not in names:

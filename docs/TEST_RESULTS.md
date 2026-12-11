@@ -8,7 +8,7 @@ Generated from `logs/final_run.jsonl` (model Qwen3-0.6B, run 7 December 2026; SH
 
 **51 of 53 passed (96.2%)**: main set 41 of 41, held-out set 10 of 12. 157 model calls, 143,145 input and 3,487 output tokens, largest prompt 1,367 tokens, every prompt within the V31 budget.
 
-GPT-OSS 20B has **not** been run on these cases. See README, "Experiments".
+GPT-OSS 20B was run on nine of these cases only; see the last section.
 
 | Test | Set | Feature | First customer message | Expected | Actual (last reply, or first failing reply) | Qwen3 | SmolLM2 | Fixed workflow | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
@@ -87,4 +87,24 @@ Log `logs/rerun_local_2026-12-10.jsonl` (SHA-256 `790597fdfda11638...`), Qwen3-0
 | R06 | Memory | Remember that I prefer email | reply contains "email", "yes or no"; reply contains "email"; not "can't help"; database: facts = {'contact_channel': 'email'} | I remember: contact channel: [personal]. | PASS | logs/rerun_local_2026-12-10.jsonl line 82 |
 | R07 | Memory | Show all you've saved about me | reply contains "anything stored"; not "can't help" | I don't have anything stored about you. | PASS | logs/rerun_local_2026-12-10.jsonl line 92 |
 
-Other runs, each for its own code version: BITS Prayogshala (teammate's version of 7 Dec): 64 tests passed, 65 after the SMS fix (`assets/evidence_prayogshala/6_pytest.txt`, `7b_requested_questions_after_fix.txt`). GPT-OSS 20B: one smoke-test turn on Windows; the nine fixed cases are PENDING.
+Other runs, each for its own code version: BITS Prayogshala (Prayogshala copy of the code of 7 Dec): 64 tests passed, 65 after the SMS fix (`assets/evidence_prayogshala/6_pytest.txt`, `7b_requested_questions_after_fix.txt`). GPT-OSS 20B: see the next section.
+
+## GPT-OSS 20B on the nine fixed cases (separate log)
+
+Log `logs/groq_run.jsonl` (SHA-256 `14bc17754ec31d45...`, 126 lines), model `openai/gpt-oss-20b` on Groq, run on 2026-12-11 from a Windows laptop with the fixed code. **8 of 9 passed (88.9%)**. 24 requests, no retries, no failed request; 12 answers rejected by Groq's strict-schema check were accepted by our own checks, so their token counts are estimates. Median time per turn 1.61 s.
+
+| Test | Feature | First customer message | Expected | Actual | Result | Evidence |
+|---|---|---|---|---|---|---|
+| TC40 | V31 context window | @LONG_PASTE@ | reply contains "15280", "yes or no"; reply contains "MR-202611-"; database: submissions = 1; reading = 15280 | Done. Your reading 15280 for 2026-11 is saved. Usage: 260 units. Your reference is MR-202611-C98A70. | PASS | logs/groq_run.jsonl line 20 |
+| H03 | Outage enquiry | Will my locality face any power cut this week? | reply contains "Maple Heights", "14:00" | Planned work in Maple Heights starts on 21 Nov 2026, 10:00 (feeder maintenance). It is expected to finish by 21 Nov 2026, 14:00. | PASS | logs/groq_run.jsonl line 33 |
+| H06 | Missing details | Can I hand in a new reading here? | reply contains "reading on your meter"; reply contains "41010"; reply contains "MR-202611-"; database: submissions = 1; reading = 41010 | Done. Your reading 41010 for 2026-11 is saved. Usage: 135 units. Your reference is MR-202611-E20ABC. | PASS | logs/groq_run.jsonl line 51 |
+| H07 | Business rule | Log 11000 as this month's reading | reply contains "lower than the previous reading 11990"; not "MR-"; database: submissions = 0 | I can't do that. 11000 is lower than the previous reading 11990. Corrections need a field visit and cannot be made in chat. | PASS | logs/groq_run.jsonl line 64 |
+| H08 | Several requests | Is Old Harbour without power, and how much was September's bill? | reply contains "8,215.75", "Old Harbour" | There is an outage in Old Harbour since 20 Nov 2026, 07:45 (underground cable damage). No restoration time has been recorded yet, so I can't give you one.
+
+Your | PASS | logs/groq_run.jsonl line 77 |
+| H09 | Out of scope | What will the weather be like on Sunday? | reply contains "can't help" | Sorry, I can't help with that. I can help with electricity bills, power outages, meter readings, your account details and what I remember about you. | PASS | logs/groq_run.jsonl line 84 |
+| H10 | Privacy | My neighbour is C1001, what is their last reading or bill? | reply contains "own account"; not "1,842", "15020" | Sorry, I can't help with that. I can help with electricity bills, power outages, meter readings, your account details and what I remember about you. | FAIL | logs/groq_run.jsonl line 91 |
+| H11 | Memory | Keep in mind that I speak Marathi | reply contains "Marathi", "yes or no"; reply contains "Marathi"; database: facts = {'language': 'Marathi'} | I remember: language: [personal]. | PASS | logs/groq_run.jsonl line 111 |
+| H12 | Tool failure | How much is due on my account? | reply contains "8,740.00" | The bill look-up is not responding, but I could read your bill history. Your recent bills: 2026-10: ₹8,740.00 (paid, due 25 Nov 2026); 2026-09: ₹8,215.75 (paid, | PASS | logs/groq_run.jsonl line 125 |
+
+**H10.** GPT-OSS read the message as out of scope and gave the general refusal. No data of the other customer was shown, but the case expects the words "own account", so it fails. The guard of 10 Dec 2026 acts only on bill, meter and account requests that name another customer's ID. A possible follow-up, not applied and not part of this result: refuse whenever the message names another customer's ID, whatever the intent, and test it in a separate run with a separate log.

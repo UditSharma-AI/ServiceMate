@@ -38,22 +38,6 @@ function table(item, tw) {
   });
 }
 
-function placeholder(s, tw) {
-  const lw = Math.floor(tw * 0.24), rw = tw - lw;
-  const box = { top: { style: BorderStyle.SINGLE, size: 6, color: WARNLINE }, bottom: { style: BorderStyle.SINGLE, size: 6, color: WARNLINE },
-    left: { style: BorderStyle.SINGLE, size: 6, color: WARNLINE }, right: { style: BorderStyle.SINGLE, size: 6, color: WARNLINE } };
-  const fields = [["1. Screenshot number", s.n], ["2. Title", s.title], ["3. What it proves", s.shows + " (" + s.task + ")"], ["4. Application / window", s.where],
-    ["5. Exact command", s.cmd], ["6. Exact input", s.inp], ["7. Expected output", s.exp], ["8. Part of the screen", s.portion], ["9. Where to paste", s.paste], ["10. Suggested caption", s.caption]];
-  const cell = (w, kids, o = {}) => new TableCell({ width: { size: w, type: WidthType.DXA }, borders: box, columnSpan: o.span, shading: o.fill ? { type: ShadingType.CLEAR, color: "auto", fill: o.fill } : undefined,
-    margins: { top: 30, bottom: 30, left: 80, right: 80 }, verticalAlign: o.va, children: kids });
-  const small = (t, o = {}) => new Paragraph({ spacing: { after: 0 }, keepNext: true, keepLines: true, alignment: o.align, children: [new TextRun({ text: t, font: o.mono ? MONO : FONT, size: o.size || 17, bold: o.bold, color: o.color })] });
-  const rows = [new TableRow({ cantSplit: true, children: [cell(tw, [small(`${s.n}  ${s.title}   [SCREENSHOT PENDING – paste a real screenshot]`, { bold: true, size: 19, color: "7A3E00" })], { span: 2, fill: WARN })] })];
-  for (const [k, v] of fields) rows.push(new TableRow({ cantSplit: true, children: [cell(lw, [small(k, { bold: true })], { fill: "FAFAFA" }), cell(rw, [small(v, { mono: k.startsWith("5.") })])] }));
-  rows.push(new TableRow({ cantSplit: true, height: { value: 2300, rule: HeightRule.ATLEAST }, children: [cell(tw, [small("Paste screenshot " + s.n + " here (delete this line).", { align: AlignmentType.CENTER, color: "999999", size: 20 })], { span: 2, va: D.VerticalAlign.CENTER })] }));
-  return [new Paragraph({ spacing: { before: 120, after: 0 }, keepNext: true, children: [] }), new Table({ width: { size: tw, type: WidthType.DXA }, columnWidths: [lw, rw], layout: TableLayoutType.FIXED, rows }),
-    new Paragraph({ spacing: { before: 40, after: 160 }, children: [new TextRun({ text: `Figure ${s.n}. ${s.caption}`, font: FONT, size: 18, color: MUTED, italics: true })] })];
-}
-
 function render(items, tw) {
   const out = [];
   for (const it of items) {
@@ -77,7 +61,6 @@ function render(items, tw) {
         keepNext: i < it.lines.length - 1 && it.lines.length < 40, children: [new TextRun({ text: l || " ", font: MONO, size: it.size || 13 })] }));
         out.push(new Paragraph({ spacing: { after: 120 }, children: [] })); break;
       case "pagebreak": out.push(new Paragraph({ pageBreakBefore: true, spacing: { after: 0 }, children: [] })); break;
-      case "placeholder": out.push(...placeholder(it.shot, tw)); break;
       case "mainend": out.push(new Paragraph({ spacing: { after: 0 }, children: [new TextRun({ text: "End of main part.", font: FONT, size: 16, color: "FFFFFF" })] })); break;
     }
   }

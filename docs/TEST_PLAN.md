@@ -43,6 +43,6 @@ All four must hold: every reply contains the required strings, no reply contains
 | All 53 cases, historical | Qwen3-0.6B, SmolLM2-135M | 0 | `logs/final_run.jsonl` |
 | All 53 cases, repeated after the Groq changes | Qwen3-0.6B, SmolLM2-135M | 0 | `logs/regression_local_2026-12-09.jsonl`; all 267 model outputs identical |
 | All 53 cases through the pipeline | mock rules | 0 | checks code, not a model |
-| 9 fixed cases, `data/groq_subset.json` | GPT-OSS 20B | about 23 | **PENDING**, needs the team's key |
+| 9 fixed cases, `data/groq_subset.json` | GPT-OSS 20B | 24 used | run on 11 Dec 2026: 8 of 9 passed (`logs/groq_run.jsonl`) |
 
 The nine cases were fixed before any GPT-OSS result existed. Expected outcomes are the original ones. H10 and H11, which Qwen failed, are among them; if GPT-OSS passes them that is a property of the model, because nothing was tuned to them. The 53 cases were **not** all run with GPT-OSS and must not be reported that way.
