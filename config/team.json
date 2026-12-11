@@ -4,7 +4,8 @@
   "domain": "Electricity customer service",
   "challenge": "1. Small context window (3,000 tokens including 400 reserved for the reply)",
   "github_url": "https://github.com/UditSharma-AI/ServiceMate",
-  "video_url": "[PASTE VIDEO LINK HERE]",
+  "video_url": "https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025ab05319_wilp_bits-pilani_ac_in/IQCqELLVlw4USZZSaccPrDolATRZxueqxGVYonDaaiTLq2k?e=NpNnGL",
+  "video_title": "ConvAI Assignment Group 139 - Prerequisite Assignment Demo Video Recording (11 December 2026)",
   "variant_calculation": "Group 139 -> V31 (Electricity customer service + challenge 1, small context window), read from the variant table in Section 5.3 of the instructions. The instructions give no formula, so none is shown.",
   "shares_note": "The team agreed equal contribution shares of 25% each.",
   "commits_checked": "11 Dec 2026",
@@ -16,7 +17,7 @@
       "responsibility": "Core architecture, LLM adapters, prompts v1/v2, structured output and recovery, ReAct loop, tools and database",
       "files": "agent/, tools/, database/, prompts/",
       "testing": "Final experiment log (logs/final_run.jsonl) and the end-to-end test set",
-      "commits": "6 web-upload commits: b3e8049, 22ded0a, 4653508 (9 Dec 2026); 161b811, bb391d1, ea87950 (11 Dec 2026)"
+      "commits": "24 commits (web uploads and edits), 9 to 11 Dec 2026, from b3e8049 to 8150444"
     },
     {
       "bits_id": "2025AA05809",
