@@ -173,7 +173,7 @@ def build(out=ROOT / "reports" / "preview" / "report_preview.pdf", groq=ROOT / "
           P("BITS Pilani, Work Integrated Learning Programmes. M.Tech Artificial Intelligence and Machine Learning.<br/>AIMLCZG521 Conversational AI, Group Assignment 1", ParagraphStyle("su", parent=B, textColor=MUTED, spaceAfter=6))]
     s += tbl([["Group and variant", f"<b>Group {team['group']} → Variant {team['variant']}</b>, read from the variant table in Section 5.3 of the instructions (no formula is given)"],
               ["Domain and challenge", f"{escape(team['domain'])}. Challenge {escape(team['challenge'])}"],
-              ["GitHub", escape(team["github_url"])], ["<b>Demo Video (Microsoft Stream)</b>", escape(team["video_url"])]], [0.24, 0.76])
+              ["GitHub", escape(team["github_url"])], ["<b>Demo Video (Microsoft Stream)</b>", escape(team.get("video_title", "")) + f"<br/><a href='{escape(team['video_url'])}'>{escape(team['video_url'])}</a>"]], [0.24, 0.76])
     s += tbl([["Name", "BITS ID", "Share", "Responsibility (evidence in Appendix A)"]] +
              [[escape(m["name"]), m["bits_id"], m["share"], escape(m["responsibility"])] for m in team["members"]], [0.2, 0.15, 0.12, 0.53],
              "Team members and agreed contribution shares.")
